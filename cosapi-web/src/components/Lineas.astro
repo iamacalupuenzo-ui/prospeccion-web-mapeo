@@ -1,6 +1,7 @@
 ---
 import { lineas } from '../data/sitio';
 import Iconos from './Iconos.astro';
+import Flecha from './Flecha.astro';
 ---
 <section class="lineas" id="lineas" aria-labelledby="t-lineas">
   <div class="cab">
@@ -13,7 +14,7 @@ import Iconos from './Iconos.astro';
         <h3>{l.nombre}</h3>
         <div class="icono"><Iconos id={l.id} /></div>
         <p>{l.texto}</p>
-        <a href={l.href} class="mas">Ver más<span class="sr"> sobre {l.nombre}</span></a>
+        <a href={l.href} class="btn btn--texto mas">Ver más<Flecha /><span class="sr"> sobre {l.nombre}</span></a>
       </article>
     ))}
   </div>
@@ -37,7 +38,7 @@ import Iconos from './Iconos.astro';
   .icono :global(svg){width:76%;height:76%;transition:transform .7s var(--ease-entrada)}
   .tarjeta:hover .icono :global(svg){transform:scale(1.06) rotate(-2deg)}
   .tarjeta p{margin:12px 0 0;color:#b4b4b4;font-size:var(--t-base);line-height:1.6;min-height:4.7em}
-  .mas{margin-top:8px;font-weight:500;text-decoration:none;font-size:var(--t-base)}
+  .mas{margin-top:8px;font-size:var(--t-base)}
   .mas:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--color-acento)}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   .flechas{display:flex;height:54px;border-bottom:1px solid var(--linea-osc)}

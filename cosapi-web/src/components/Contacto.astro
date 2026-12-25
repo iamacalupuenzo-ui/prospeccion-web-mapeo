@@ -6,7 +6,7 @@ import Flecha from './Flecha.astro';
   <div class="izq">
     <span class="mono"><span aria-hidden="true">// </span>Contacto</span>
     <h2 id="t-con" data-lineas style="--banda:#fff">{c.titulo}</h2>
-    <svg class="logo" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="178" fill="none" stroke="#eee" stroke-width="38"/><circle cx="200" cy="200" r="78" fill="#eee"/></svg>
+    <svg class="logo" viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="178" fill="none" stroke="#04212e" stroke-opacity=".14" stroke-width="38"/><circle cx="200" cy="200" r="78" fill="#04212e" fill-opacity=".14"/></svg>
   </div>
   <form class="der" action={`mailto:${marca.correo}`} method="post" enctype="text/plain">
     <p>{c.texto}</p>
@@ -21,7 +21,7 @@ import Flecha from './Flecha.astro';
 </section>
 <style>
   .contacto{display:grid;grid-template-columns:minmax(0,517fr) minmax(0,908fr);background:var(--color-negro);border-top:1px solid var(--linea-osc)}
-  .izq{background:var(--color-acento);color:#fff;padding:52px 20px 0;position:relative;min-height:1190px;overflow:hidden}
+  .izq{background:var(--color-acento);color:#04212e;padding:52px 20px 0;position:relative;min-height:1190px;overflow:hidden}
   .izq .mono{display:block}
   h2{margin-top:22px;font-size:var(--h2-m);line-height:var(--lh-t);max-width:457px}
   .logo{position:absolute;left:-10%;bottom:-8%;width:130%;max-width:none;height:auto}
@@ -36,5 +36,5 @@ import Flecha from './Flecha.astro';
   .enviar :global(.btn__i){width:38px;height:38px}
   .enviar :global(.btn__i svg){width:21px;height:21px;margin:-10.5px 0 0 -10.5px}
   small{color:#8f9aa3;font-size:12px}
-  @media (max-width:820px){.contacto{grid-template-columns:1fr}.izq{min-height:520px}.der{padding:44px 20px 72px}}
+  @media (max-width:820px){.contacto{grid-template-columns:1fr}.izq{min-height:560px}.logo{width:100%;left:0;bottom:-26%}.der{padding:44px 20px 72px}}
 </style>

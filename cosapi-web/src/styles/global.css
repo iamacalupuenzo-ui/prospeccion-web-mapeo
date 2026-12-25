@@ -54,6 +54,9 @@ h1{letter-spacing:-.005em}
 .btn--blanco,.btn--oscuro{--bg:transparent;--fg:currentColor;--ic:var(--color-acento);--icf:#04212e;border-color:currentColor}
 .btn--blanco:hover,.btn--oscuro:hover{--bg:var(--color-acento);--fg:#04212e;--ic:#04212e;--icf:#fff;border-color:var(--color-acento)}
 .btn:not(.btn--blanco):not(.btn--oscuro):hover{--bg:#fff;border-color:#fff}
+.btn--texto{--bg:transparent;--fg:currentColor;--ic:transparent;--icf:currentColor;height:auto;padding:4px 0;gap:8px;border:0;border-radius:0;background:linear-gradient(var(--color-acento),var(--color-acento)) 0 100%/0 2px no-repeat;transition:background-size .4s var(--ease-entrada)}
+.btn--texto:hover,.btn--texto:not(.btn--blanco):not(.btn--oscuro):hover{--bg:transparent;border:0;background-size:calc(100% - 28px) 2px}
+.btn--texto .btn__i{width:20px;height:20px}.btn--texto .btn__i svg{width:14px;height:14px;margin:-7px 0 0 -7px}
 .btn--grande{height:54px;padding:0 8px 0 26px;font-size:17px;gap:20px}
 .btn__i{position:relative;display:block;width:28px;height:28px;overflow:hidden;border-radius:50%;background:var(--ic);color:var(--icf);flex:none;transition:background .3s,color .3s}
 .btn--grande .btn__i{width:38px;height:38px}
