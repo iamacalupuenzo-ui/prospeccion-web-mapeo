@@ -1,0 +1,37 @@
+@import "tailwindcss";
+@import "@fontsource-variable/hanken-grotesk";
+@import "@fontsource/space-mono/400.css";
+@import "@fontsource/space-mono/700.css";
+
+@theme {
+  --color-negro: #212123;
+  --color-negro-2: #171719;
+  --color-claro: #d9d9d9;
+  --color-texto: #373739;
+  --color-acento: #00a4e4;
+  --color-acento-osc: #0a6a96;
+  --font-titulo: "Hanken Grotesk Variable", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --ease-entrada: cubic-bezier(.14,.9,.34,.94);
+  --ease-io: cubic-bezier(.625,.05,0,1);
+  --breakpoint-md: 820px;
+  --breakpoint-lg: 1100px;
+}
+:root{
+  --nav-h: 72px;
+  --pad: clamp(16px, 1.5vw + 8px, 32px);
+  --h1: clamp(42px, 6.4vw, 96px);
+  --h2: clamp(32px, 5.4vw, 78px);
+  --h2-m: clamp(34px, 5vw, 71px);
+}
+html{scroll-behavior:smooth;background:var(--color-negro)}
+body{margin:0;font-family:var(--font-titulo);font-size:clamp(14px,.9rem + .05vw,15px);line-height:1.5;color:#fff;background:var(--color-negro);-webkit-font-smoothing:antialiased}
+img,svg,canvas{max-width:none}
+a{color:inherit}
+::selection{background:var(--color-acento);color:#fff}
+:focus-visible{outline:3px solid var(--color-acento);outline-offset:3px}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.015em;text-wrap:balance}
+.mono{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:10px 14px;z-index:99}
+.skip:focus{left:8px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

@@ -1,0 +1,10 @@
+---
+// Íconos de línea propios (uno por línea de negocio); trazo fino, un solo color.
+const { id } = Astro.props;
+---
+{id === 'ingenieria' && <svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 100h100M20 100V60l20-20h40l20 20v40"/><path d="M40 40v60M60 40v60M80 40v60M20 60h80"/><path d="M60 14v26M48 26h24"/></g></svg>}
+{id === 'mineria' && <svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 100h104"/><path d="M8 100 40 56l16 18 24-40 32 66"/><path d="M26 100l14-20 14 20M64 100l16-26 16 26"/><path d="M40 56V30l10-6"/></g></svg>}
+{id === 'concesiones' && <svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 80h108M6 92h108"/><path d="M10 80c0-36 30-56 50-56s50 20 50 56"/><path d="M26 80c0-26 20-40 34-40s34 14 34 40M42 80c0-14 8-22 18-22s18 8 18 22"/><path d="M60 24v56"/></g></svg>}
+{id === 'inmobiliaria' && <svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M24 104V28h42v76M66 104V54h30v50M12 104h96"/><path d="M34 40h8M50 40h8M34 56h8M50 56h8M34 72h8M50 72h8M34 88h8M50 88h8M76 66h8M76 82h8"/></g></svg>}
+{id === 'chile' && <svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="60" cy="60" r="44"/><ellipse cx="60" cy="60" rx="20" ry="44"/><path d="M16 60h88M22 38h76M22 82h76"/></g></svg>}
+<style>svg{width:100%;height:100%;display:block}</style>

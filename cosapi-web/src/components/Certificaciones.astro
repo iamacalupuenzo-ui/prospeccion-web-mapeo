@@ -1,0 +1,21 @@
+---
+import { certificaciones as c } from '../data/sitio';
+---
+<section class="cert" aria-labelledby="t-cert">
+  <h2 id="t-cert" data-entrada>{c.titulo}</h2>
+  <p>{c.texto}</p>
+  <div class="cinta" aria-hidden="true">
+    {[0, 1].map(() => <ul class="fila">{[...c.items, ...c.items].map((i) => <li class="mono">{i}</li>)}</ul>)}
+  </div>
+  <ul class="sr">{c.items.map((i) => <li>{i}</li>)}</ul>
+</section>
+<style>
+  .cert{position:relative;background:var(--color-negro);padding:clamp(64px,9vw,120px) 0 0;text-align:center;overflow:hidden}
+  h2{font-size:var(--h2-m);line-height:1.02;padding:0 var(--pad)}
+  p{margin:14px auto clamp(40px,5vw,72px);color:#b8bcc0;padding:0 var(--pad)}
+  .cinta{display:flex;border-block:1px solid #3a3a3d}
+  .fila{display:flex;flex:none;min-width:100%;list-style:none;margin:0;padding:0;animation:c 40s linear infinite}
+  li{flex:none;padding:26px 44px;border-right:1px solid #3a3a3d;color:#c9d2d8;white-space:nowrap}
+  @keyframes c{to{transform:translateX(-100%)}}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>

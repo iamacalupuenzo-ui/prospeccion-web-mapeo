@@ -1,0 +1,38 @@
+---
+import { noticias as n } from '../data/sitio';
+---
+<section class="nov" id="novedades" aria-labelledby="t-nov">
+  <h2 id="t-nov" class="sr">Novedades</h2>
+  {n.items.map((i) => (
+    <article>
+      <span class="mono">Novedades · {i.fecha}</span>
+      <h3>{i.titulo}</h3>
+      <p>{i.texto}</p>
+      <a class="boton" href={i.href}>Leer más <span class="flecha" aria-hidden="true">→</span></a>
+    </article>
+  ))}
+  <article class="acento">
+    <span class="mono">Publicaciones</span>
+    <h3>{n.ultimas.titulo}</h3>
+    <p>{n.ultimas.texto}</p>
+    <div class="links">{n.ultimas.links.map((l) => <a class="boton" href={l.href}>{l.t} <span class="flecha" aria-hidden="true">→</span></a>)}</div>
+  </article>
+</section>
+<style>
+  .nov{position:relative;background:var(--color-negro);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #3a3a3d}
+  article{padding:22px var(--pad) 34px;min-height:307px;display:flex;flex-direction:column;border-right:1px solid #3a3a3d}
+  article.acento{background:var(--color-acento);border-right:0;color:#04212e}
+  h3{font-size:clamp(22px,2.1vw,30px);line-height:1.1;margin:18px 0 10px}
+  p{margin:0;font-size:14.5px;max-width:40ch;color:#b8bcc0}
+  .acento p{color:#04212e}
+  .mono{color:#c9d2d8;font-size:11px}
+  .acento .mono{color:#04212e}
+  .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+  .boton{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--color-negro);padding:8px 8px 8px 12px;border-radius:5px;text-decoration:none;font-size:14px;font-weight:500;margin-top:auto;align-self:flex-start;transition:background .25s}
+  .links .boton{margin-top:16px}
+  .boton:hover{background:var(--color-claro)}
+  .flecha{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:4px;background:var(--color-acento);color:#fff;font-size:14px}
+  .acento .flecha{background:var(--color-negro)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  @media (max-width:1100px){.nov{grid-template-columns:1fr}article{border-right:0;border-bottom:1px solid #3a3a3d;min-height:0;padding-block:28px}.boton{margin-top:20px}}
+</style>

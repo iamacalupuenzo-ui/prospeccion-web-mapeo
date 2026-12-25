@@ -1,0 +1,27 @@
+---
+import { pie, marca } from '../data/sitio';
+---
+<footer class="pie">
+  <div class="marca"><span class="logo" aria-hidden="true"></span><strong>{marca.nombre}</strong><p>Ingeniería y construcción, minería, concesiones e inmobiliaria.</p></div>
+  <nav class="cols" aria-label="Mapa del sitio">
+    {pie.map((c) => (
+      <div><h2 class="mono">{c.titulo}</h2><ul>{c.links.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul></div>
+    ))}
+  </nav>
+  <p class="legal">Propuesta de rediseño de demostración. No es el sitio oficial de Cosapi, que es marca de sus titulares. Textos tomados de su sitio público; las imágenes son marcadores propios. <a href={marca.oficial}>Ir al sitio oficial</a></p>
+</footer>
+<style>
+  .pie{background:var(--color-negro);border-top:1px solid #3a3a3d;padding:clamp(48px,6vw,88px) var(--pad) 28px;display:grid;gap:48px}
+  .marca{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .marca strong{letter-spacing:.16em}
+  .marca p{flex-basis:100%;margin:6px 0 0;color:#b8bcc0;max-width:40ch}
+  .logo{width:24px;height:24px;border:3px solid var(--color-acento);border-radius:50%;position:relative}
+  .logo::after{content:"";position:absolute;inset:3px;background:var(--color-acento);border-radius:50%}
+  .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+  h2{color:var(--color-acento);margin:0 0 14px;font-weight:700}
+  ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  a{text-decoration:none;font-size:14.5px}
+  a:hover{text-decoration:underline;text-underline-offset:4px}
+  .legal{margin:0;padding-top:20px;border-top:1px solid #3a3a3d;font-size:12.5px;color:#8f9aa3;max-width:100ch}
+  @media (max-width:820px){.cols{grid-template-columns:1fr 1fr}}
+</style>

@@ -1,0 +1,24 @@
+---
+import { obras } from '../data/sitio';
+---
+<section class="obras" id="obras" aria-labelledby="t-obras">
+  <h2 id="t-obras" data-entrada>{obras.titulo}</h2>
+  <div class="cinta" aria-hidden="true">
+    {[0, 1].map(() => (
+      <ul class="fila">{obras.items.map((o) => <li>{o}</li>)}</ul>
+    ))}
+  </div>
+  <ul class="sr-lista">{obras.items.map((o) => <li>{o}</li>)}</ul>
+</section>
+<style>
+  .obras{position:relative;background:var(--color-negro);padding:clamp(72px,11vw,150px) 0 clamp(72px,10vw,130px);border-top:1px solid #3a3a3d;overflow:hidden;text-align:center}
+  h2{font-size:var(--h2-m);line-height:1.02;padding:0 var(--pad)}
+  .cinta{display:flex;margin-top:clamp(48px,7vw,96px);border-block:1px solid #3a3a3d;--dur:46s}
+  .fila{display:flex;flex:none;min-width:100%;list-style:none;margin:0;padding:0;animation:cinta var(--dur) linear infinite}
+  .cinta:hover .fila{animation-play-state:paused}
+  li{flex:none;padding:34px 40px;border-right:1px solid #3a3a3d;font-size:clamp(20px,2.2vw,30px);font-weight:500;letter-spacing:-.01em;white-space:nowrap}
+  li::before{content:"";display:inline-block;width:8px;height:8px;background:var(--color-acento);margin-right:18px;vertical-align:middle}
+  @keyframes cinta{to{transform:translateX(-100%)}}
+  .sr-lista{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .sr-lista li{padding:0;border:0}
+</style>

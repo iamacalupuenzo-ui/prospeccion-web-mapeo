@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Portada from '../components/Portada.astro';
+import Cifras from '../components/Cifras.astro';
+import Lineas from '../components/Lineas.astro';
+import Obras from '../components/Obras.astro';
+import Proyectos from '../components/Proyectos.astro';
+import Unidades from '../components/Unidades.astro';
+import Certificaciones from '../components/Certificaciones.astro';
+import Empleo from '../components/Empleo.astro';
+import Novedades from '../components/Novedades.astro';
+import Contacto from '../components/Contacto.astro';
+import Pie from '../components/Pie.astro';
+import { marca } from '../data/sitio';
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cosapi · Propuesta de rediseño</title>
+  <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" /><meta name="description" content="Propuesta de rediseño del sitio de Cosapi. Demostración no oficial." />
+</head>
+<body>
+  <a class="skip" href="#principal">Saltar al contenido</a>
+  <Nav />
+  <main id="principal"><Portada />
+    <Cifras />
+    <Lineas />
+    <Obras />
+    <Proyectos />
+    <Unidades />
+    <Certificaciones />
+    <Empleo />
+    <Novedades />
+    <Contacto />
+  </main>
+  <Pie />
+  <script>import '../scripts/movimiento';</script>
+</body>
+</html>
