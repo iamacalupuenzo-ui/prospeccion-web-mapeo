@@ -23,7 +23,7 @@
   /* Inter Tight es ~7 % más ancha que la grotesca de Prime: los títulos se reducen 6 % y el interlineado se compensa para conservar anchos, saltos y alturas */
   --lh-t: 1.064;
   --pad: 20px;
-  --h1: clamp(42px, 7.04vw, 122px);
+  --h1: clamp(38px, 6vw, 104px);
   --h2: clamp(36px, 5.72vw, 99px);
   --h2-m: clamp(32px, 4.66vw, 81px);
   --t-cifra: clamp(40px, 3.8vw, 66px);
@@ -48,17 +48,23 @@ h1{letter-spacing:-.005em}
 .skip:focus{left:8px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
-/* Botón compartido (medido en Prime: alto 36, sangría 11/6, radio 4, ícono 24 con flecha que se desliza en diagonal) */
-.btn{--v:var(--color-negro);--vt:#fff;position:relative;display:inline-flex;align-items:center;gap:12px;height:36px;padding:0 6px 0 11px;border-radius:var(--radio);background:var(--v);color:var(--vt);font:500 14px/1 var(--font-titulo);text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
-.btn--blanco{--v:#fff;--vt:var(--color-negro)}
-.btn--grande{height:48px;padding:0 8px 0 15px;font-size:18px;gap:18px}
-.btn__i{position:relative;display:block;width:24px;height:24px;overflow:hidden;border-radius:var(--radio);background:var(--color-acento);color:#fff;flex:none}
-.btn--grande .btn__i{width:32px;height:32px}
+/* Botón compartido: pastilla. Primario = acento relleno; contorno (--blanco/--oscuro) = hereda el color del texto.
+   La flecha va en un círculo y se desliza en diagonal al pasar el cursor. */
+.btn{--bg:var(--color-acento);--fg:#04212e;--ic:#04212e;--icf:#fff;position:relative;display:inline-flex;align-items:center;gap:14px;height:42px;padding:0 6px 0 20px;border-radius:999px;background:var(--bg);color:var(--fg);border:1.5px solid var(--bg);font:500 14.5px/1 var(--font-titulo);text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .3s var(--ease-entrada),color .3s,border-color .3s}
+.btn--blanco,.btn--oscuro{--bg:transparent;--fg:currentColor;--ic:var(--color-acento);--icf:#04212e;border-color:currentColor}
+.btn--blanco:hover,.btn--oscuro:hover{--bg:var(--color-acento);--fg:#04212e;--ic:#04212e;--icf:#fff;border-color:var(--color-acento)}
+.btn:not(.btn--blanco):not(.btn--oscuro):hover{--bg:#fff;border-color:#fff}
+.btn--grande{height:54px;padding:0 8px 0 26px;font-size:17px;gap:20px}
+.btn__i{position:relative;display:block;width:28px;height:28px;overflow:hidden;border-radius:50%;background:var(--ic);color:var(--icf);flex:none;transition:background .3s,color .3s}
+.btn--grande .btn__i{width:38px;height:38px}
 .btn__i svg{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;transition:transform .45s var(--ease-entrada)}
 .btn--grande .btn__i svg{width:21px;height:21px;margin:-10.5px 0 0 -10.5px}
-.btn__i svg+svg{transform:translate(-22px,22px)}
-:is(.btn,.golpe):hover .btn__i svg{transform:translate(22px,-22px)}
+.btn__i svg+svg{transform:translate(-26px,26px)}
+:is(.btn,.golpe):hover .btn__i svg{transform:translate(26px,-26px)}
 :is(.btn,.golpe):hover .btn__i svg+svg{transform:none}
+/* sobre fondo de acento: botón oscuro */
+.sobre-acento .btn,.sobre-acento .btn--blanco{--bg:#04212e;--fg:#fff;--ic:var(--color-acento);--icf:#04212e;border-color:#04212e}
+.sobre-acento .btn:hover,.sobre-acento .btn--blanco:hover{--bg:#fff;--fg:#04212e;border-color:#fff}
 @media (prefers-reduced-motion:reduce){.btn__i svg{transition:none}}
 
 /* Revelado de títulos por líneas con banda */

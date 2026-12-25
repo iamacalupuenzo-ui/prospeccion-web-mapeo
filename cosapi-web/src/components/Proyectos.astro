@@ -24,7 +24,7 @@ import Boton from './Boton.astro';
     </aside>
   </div>
   <div class="fila">
-    <a class="todos" href={p.todos}><span>Ver todas las obras</span><span class="btn btn--blanco golpe">Ver más<span class="btn__i" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></span></span></a>
+    <a class="todos" href={p.todos}><span>Ver todas las obras</span><span class="btn golpe oscuro-sobre">Ver más<span class="btn__i" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></span></span></a>
     <div class="otro">
       <div class="mini"><Image src={metro} alt="Excavación profunda de una estación de metro entre edificios de una avenida" widths={[360, 720]} sizes="180px" quality={75} loading="lazy" /></div>
       <div class="otro__t"><h3>{p.segundo.titulo}</h3><p>{p.segundo.texto}</p><Boton href={p.segundo.href} variante="blanco">Ver proyecto</Boton><span class="mono etq">Proyecto: {p.segundo.titulo}</span></div>
@@ -49,9 +49,9 @@ import Boton from './Boton.astro';
   .panel li{padding:0 0 0 12px;height:66px;display:flex;align-items:center;border-bottom:1px solid var(--linea-clara);position:relative;font-size:var(--t-base);line-height:1.4}
   .panel li::before{content:"";position:absolute;left:0;top:50%;width:2px;height:14px;margin-top:-7px;background:var(--color-acento)}
   .fila{display:grid;grid-template-columns:minmax(0,638fr) minmax(0,787fr);min-height:237px;position:relative;z-index:0}
-  .todos{background:var(--color-acento);color:#fff;padding:22px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;font-size:var(--t-lg);font-weight:500;align-items:flex-start;transition:background .3s}
+  .todos{background:var(--color-acento);color:#04212e;padding:22px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;font-size:var(--t-lg);font-weight:500;align-items:flex-start;transition:background .3s}
   .todos:hover{background:var(--color-acento-osc)}
-  .todos .btn{pointer-events:none;margin-bottom:0}
+  .todos .btn{pointer-events:none;margin-bottom:0;--bg:#04212e;--fg:#fff;--ic:var(--color-acento);--icf:#04212e;border-color:#04212e}
   .otro{display:grid;grid-template-columns:clamp(110px,12.4vw,178px) minmax(0,1fr);gap:22px;padding:23px 23px 23px 23px;border:1px solid var(--linea-clara);border-right:0}
   .mini{position:relative;height:190px;background:#2a2a2d;overflow:hidden}
   .mini :global(img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease-entrada)}

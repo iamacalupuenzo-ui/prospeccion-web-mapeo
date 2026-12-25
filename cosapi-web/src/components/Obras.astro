@@ -1,5 +1,9 @@
 ---
 import { obras } from '../data/sitio';
+import { Image } from 'astro:assets';
+// Las fotos se toman de src/assets/img/<id>.webp; si falta alguna, la tarjeta cae a un fondo sobrio.
+const fotos = import.meta.glob<{ default: ImageMetadata }>('../assets/img/*.webp', { eager: true });
+const foto = (id: string) => fotos[`../assets/img/${id}.webp`]?.default;
 ---
 <section class="obras" id="obras" aria-labelledby="t-obras">
   <div class="cab">
@@ -8,22 +12,32 @@ import { obras } from '../data/sitio';
   </div>
   <div class="cinta" aria-hidden="true">
     {[0, 1].map(() => (
-      <ul class="fila">{obras.items.map((o) => <li><span>{o}</span></li>)}</ul>
+      <ul class="fila">{obras.items.map((o) => { const f = foto(o.img); return (
+        <li>
+          {f ? <Image src={f} alt="" widths={[480, 720]} sizes="320px" quality={72} loading="lazy" /> : <span class="vacio"></span>}
+          <span class="etq"><small class="mono">{o.t}</small><b>{o.n}</b></span>
+        </li>
+      ); })}</ul>
     ))}
   </div>
-  <ul class="sr-lista">{obras.items.map((o) => <li>{o}</li>)}</ul>
+  <ul class="sr-lista">{obras.items.map((o) => <li>{o.n}</li>)}</ul>
 </section>
 <style>
-  /* Medido en Prime: título centrado a 338 px del borde, tarjetas de 222×139 con 9 px de separación, cierre a 192 px */
-  .obras{position:relative;background:var(--color-negro);padding:clamp(72px,23.5vw,338px) 0 clamp(64px,13.3vw,192px);overflow:hidden;text-align:center}
+  .obras{position:relative;background:var(--color-negro);padding:clamp(72px,15.3vw,220px) 0 clamp(64px,10vw,150px);overflow:hidden;text-align:center}
   .cab{padding:0 var(--pad)}
   h2{font-size:var(--h2-m);line-height:var(--lh-t);display:block;margin-inline:auto}
   .cab p{margin:clamp(14px,2vw,29px) auto 0;color:#b4b4b4;font-size:var(--t-lg);line-height:1.2;letter-spacing:.02em;max-width:632px}
-  .cinta{display:flex;margin-top:clamp(32px,4vw,58px);--dur:60s}
-  .fila{display:flex;flex:none;min-width:100%;list-style:none;margin:0;padding:0;gap:9px;padding-right:9px;animation:cinta var(--dur) linear infinite}
+  .cinta{display:flex;margin-top:clamp(32px,4vw,58px);--dur:70s}
+  .fila{display:flex;flex:none;min-width:100%;list-style:none;margin:0;padding:0 9px 0 0;gap:9px;animation:cinta var(--dur) linear infinite}
   .cinta:hover .fila{animation-play-state:paused}
-  li{flex:none;width:clamp(180px,15.4vw,222px);height:clamp(112px,9.65vw,139px);display:grid;place-items:center;padding:0 16px;border:1px solid rgba(255,255,255,.2);border-radius:var(--radio);font-size:var(--t-lg);font-weight:500;letter-spacing:-.005em;line-height:1.15;text-align:center;text-wrap:balance}
+  li{position:relative;flex:none;width:clamp(230px,22vw,320px);aspect-ratio:4/5;overflow:hidden;border-radius:var(--radio);background:linear-gradient(160deg,#2a2a2d,#17171a);text-align:left;color:#fff}
+  li :global(img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease-entrada)}
+  li:hover :global(img){transform:scale(1.06)}
+  li::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,15,0) 45%,rgba(14,14,15,.82) 100%)}
+  .etq{position:absolute;left:18px;right:18px;bottom:18px;z-index:1;display:flex;flex-direction:column;gap:8px}
+  .etq small{color:var(--color-acento)}
+  .etq b{font-size:var(--t-lg);font-weight:500;line-height:1.15;letter-spacing:-.005em}
   @keyframes cinta{to{transform:translateX(-100%)}}
   .sr-lista{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  .sr-lista li{padding:0;border:0;display:block;width:auto;height:auto}
+  .sr-lista li{aspect-ratio:auto;width:auto;background:none}.sr-lista li::after{display:none}
 </style>

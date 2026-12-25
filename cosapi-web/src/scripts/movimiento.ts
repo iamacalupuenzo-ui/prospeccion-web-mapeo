@@ -76,3 +76,27 @@ if (!reducir) {
     gsap.fromTo(img, { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: img.closest('.destacado')!, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 }
+
+// Portada: presentación de imágenes con fundido; se pausa con el cursor, con el foco y con el botón; sin autoplay si se reduce el movimiento
+document.querySelectorAll<HTMLElement>('[data-slider]').forEach((raiz) => {
+  const sl = [...raiz.querySelectorAll<HTMLElement>('[data-slide]')], ctrl = raiz.querySelector<HTMLElement>('.ctrl');
+  if (sl.length < 2 || !ctrl) return;
+  const pts = [...raiz.querySelectorAll<HTMLButtonElement>('[data-ir]')], cuenta = raiz.querySelector<HTMLElement>('[data-cuenta]')!;
+  const etq = ['Minería', 'Infraestructura', 'Concesiones', 'Edificaciones'];
+  let i = 0, timer = 0, manual = false;
+  const DUR = 6500;
+  const ir = (n: number) => {
+    i = (n + sl.length) % sl.length;
+    sl.forEach((s, k) => { s.classList.toggle('on', k === i); s.setAttribute('aria-hidden', String(k !== i)); });
+    pts.forEach((p, k) => { p.classList.toggle('hecho', k < i); p.classList.remove('on'); void p.offsetWidth; p.classList.toggle('on', k === i); });
+    cuenta.textContent = pts[i].getAttribute('aria-label')!.split(': ')[1] ?? etq[i];
+    programar();
+  };
+  const programar = () => { clearTimeout(timer); if (reducir || manual) return; timer = window.setTimeout(() => ir(i + 1), DUR); };
+  pts.forEach((p, k) => p.addEventListener('click', () => ir(k)));
+  const pausar = (v: boolean) => { manual = v; ctrl.classList.toggle('pausado', v); if (v) clearTimeout(timer); else programar(); };
+  raiz.querySelector('[data-pausa]')!.addEventListener('click', () => pausar(!manual));
+  if (!reducir) { ir(0); }
+  else { pts.forEach((p) => p.classList.remove('on')); ctrl.classList.add('pausado'); manual = true; }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) clearTimeout(timer); else if (!manual) { ir(i); } });
+});

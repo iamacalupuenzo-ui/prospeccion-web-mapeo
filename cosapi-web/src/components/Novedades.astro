@@ -12,7 +12,7 @@ import Boton from './Boton.astro';
       <Boton href={i.href} variante="blanco">Leer más</Boton>
     </article>
   ))}
-  <article class="acento">
+  <article class="acento sobre-acento">
     <span class="mono">Publicaciones</span>
     <h3>{n.ultimas.titulo}</h3>
     <p>{n.ultimas.texto}</p>
@@ -23,7 +23,7 @@ import Boton from './Boton.astro';
   .nov{position:relative;background:var(--color-negro);display:grid;grid-template-columns:minmax(0,578fr) minmax(0,505fr) minmax(0,341fr)}
   article{position:relative;padding:22px;min-height:307px;display:flex;flex-direction:column;align-items:flex-start;border-left:1px solid var(--linea-osc)}
   article:first-of-type{border-left:0}
-  article.acento{background:var(--color-acento);color:#fff;border-left:0}
+  article.acento{background:var(--color-acento);color:#04212e;border-left:0}
   .etq{display:inline-flex;align-items:center;height:33px;padding:0 11px;border:1px solid rgba(255,255,255,.1);border-radius:var(--radio);color:#fff}
   h3{margin:15px 0 0;font-weight:400;letter-spacing:0;line-height:1.2}
   .grande h3{font-size:clamp(26px,2.55vw,38px);max-width:18ch}

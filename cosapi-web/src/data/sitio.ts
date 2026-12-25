@@ -10,6 +10,13 @@ export const nav = [
   { texto: 'Empleo', href: '#empleo' },
 ];
 
+export const slides = [
+  { id: 'mina', etq: 'Minería', alt: 'Vista aérea de una mina a tajo abierto en los Andes' },
+  { id: 'aeropuerto', foco: '38% 50%', etq: 'Infraestructura', alt: 'Terminal de aeropuerto con un avión al amanecer' },
+  { id: 'carretera', foco: '62% 40%', etq: 'Concesiones', alt: 'Carretera de montaña sinuosa con un puente' },
+  { id: 'vivienda', foco: '66% 50%', etq: 'Edificaciones', alt: 'Edificios de vivienda y oficinas al atardecer' },
+];
+
 export const portada = {
   titulo: 'Ingeniería y construcción peruana.',
   texto: 'Más de 60 años construyendo minas, aeropuertos, carreteras, hospitales y vivienda en el Perú y en el exterior. Ingeniería, procura y construcción en un solo equipo.',
@@ -37,7 +44,16 @@ export const lineas = {
 export const obras = {
   titulo: 'Obras que ya conoces',
   texto: 'Minas, aeropuertos, hospitales y centros comerciales.',
-  items: ['Antamina', 'Jockey Plaza', 'Aeropuerto Internacional de Lima', 'Sede del Banco Interbank', 'Línea 2 del Metro de Lima y Callao', 'Majes Siguas', 'Quebrada Blanca I y II', 'Hospital de Huarmey'],
+  items: [
+    { n: 'Antamina', t: 'Minería', img: 'obra-antamina' },
+    { n: 'Jockey Plaza', t: 'Edificaciones', img: 'obra-jockey' },
+    { n: 'Aeropuerto Internacional de Lima', t: 'Infraestructura', img: 'obra-aeropuerto' },
+    { n: 'Sede del Banco Interbank', t: 'Edificaciones', img: 'obra-interbank' },
+    { n: 'Línea 2 del Metro de Lima y Callao', t: 'Concesiones', img: 'proyecto-metro' },
+    { n: 'Majes Siguas', t: 'Infraestructura', img: 'obra-majes' },
+    { n: 'Quebrada Blanca I y II', t: 'Minería · Chile', img: 'obra-quebrada-blanca' },
+    { n: 'Hospital de Huarmey', t: 'Edificaciones', img: 'proyecto-hospital' },
+  ],
 };
 
 export const proyectos = {
@@ -70,7 +86,12 @@ export const unidades = {
 export const certificaciones = {
   titulo: 'Certificada internacionalmente',
   texto: 'Sistemas de gestión de calidad, ambiente, seguridad y antisoborno.',
-  items: ['ISO 9001 · Calidad', 'ISO 14001 · Medio ambiente', 'ISO 45001 · Seguridad y salud', 'ISO 37001 · Antisoborno'],
+  items: [
+    { id: 'calidad', c: 'ISO 9001', n: 'Gestión de la calidad' },
+    { id: 'ambiente', c: 'ISO 14001', n: 'Gestión ambiental' },
+    { id: 'seguridad', c: 'ISO 45001', n: 'Seguridad y salud en el trabajo' },
+    { id: 'antisoborno', c: 'ISO 37001', n: 'Sistema antisoborno' },
+  ],
 };
 
 export const empleo = {
