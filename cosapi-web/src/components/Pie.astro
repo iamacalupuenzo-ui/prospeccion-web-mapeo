@@ -8,7 +8,7 @@ import { pie, marca } from '../data/sitio';
       <div><h2 class="mono">{c.titulo}</h2><ul>{c.links.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul></div>
     ))}
   </nav>
-  <p class="legal">Propuesta de rediseño de demostración. No es el sitio oficial de Cosapi, que es marca de sus titulares. Textos tomados de su sitio público; las imágenes son marcadores propios. <a href={marca.oficial}>Ir al sitio oficial</a></p>
+  <p class="legal">Propuesta de rediseño de demostración. No es el sitio oficial de Cosapi, que es marca de sus titulares. Textos tomados de su sitio público. Las imágenes son ilustrativas, generadas con IA, y no corresponden a obras reales de Cosapi. <a href={marca.oficial}>Ir al sitio oficial</a></p>
 </footer>
 <style>
   .pie{background:var(--color-negro);border-top:1px solid #3a3a3d;padding:clamp(48px,6vw,88px) var(--pad) 28px;display:grid;gap:48px}

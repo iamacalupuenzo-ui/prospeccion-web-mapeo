@@ -1,5 +1,8 @@
 ---
 import { proyectos as p } from '../data/sitio';
+import { Image } from 'astro:assets';
+import hospital from '../assets/img/proyecto-hospital.webp';
+import metro from '../assets/img/proyecto-metro.webp';
 ---
 <section class="proy" aria-labelledby="t-proy">
   <div class="intro">
@@ -8,10 +11,10 @@ import { proyectos as p } from '../data/sitio';
   </div>
   <div class="destacado">
     <div class="medio">
-      <canvas data-relieve="17" data-cols="100" data-niveles="22" aria-hidden="true"></canvas>
+      <Image src={hospital} alt="Obra de un hospital de varios pisos en construcción, con grúas torre, al atardecer en el desierto costero" widths={[1000, 1600, 2400]} sizes="(max-width: 820px) 100vw, 75vw" quality={78} loading="lazy" />
       <h3>{p.destacado.titulo}</h3>
-      <span class="mono pie">{p.destacado.etiqueta}: {p.destacado.titulo}</span>
-      <span class="mono ejemplo">Foto de obra pendiente</span>
+      <span class="mono pie">{p.destacado.etiqueta}: {p.destacado.titulo} · imagen ilustrativa</span>
+      
     </div>
     <aside class="panel">
       <span class="mono">{p.destacado.clave}</span>
@@ -22,7 +25,7 @@ import { proyectos as p } from '../data/sitio';
   <div class="fila">
     <a class="todos" href={p.todos}><span>Ver todas las obras</span><span class="boton">Ver más <span class="flecha" aria-hidden="true">→</span></span></a>
     <div class="otro">
-      <div class="mini"><canvas data-relieve="29" data-cols="40" data-niveles="14" aria-hidden="true"></canvas></div>
+      <div class="mini"><Image src={metro} alt="Excavación profunda de una estación de metro entre edificios de una avenida" widths={[360, 720]} sizes="180px" quality={75} loading="lazy" /></div>
       <div class="otro__t"><h3>{p.segundo.titulo}</h3><p>{p.segundo.texto}</p><a class="boton" href={p.segundo.href}>Ver proyecto <span class="flecha" aria-hidden="true">→</span></a></div>
     </div>
   </div>
@@ -34,10 +37,11 @@ import { proyectos as p } from '../data/sitio';
   .intro p{margin:0 0 12px;font-size:clamp(15px,1.3vw,19px);line-height:1.35;max-width:36ch}
   .destacado{position:relative;min-height:760px;background:#2a2a2d;margin-bottom:0}
   .medio{position:relative;min-height:760px;color:#fff;overflow:hidden;background:linear-gradient(135deg,#1b1b1d,#2f3a42)}
-  .medio canvas{position:absolute;inset:0;width:100%;height:100%}
-  .medio h3{position:absolute;left:22px;top:22px;font-size:clamp(24px,2.2vw,32px);max-width:16ch}
-  .pie{position:absolute;left:22px;bottom:12px;font-size:11px;color:#c9d2d8}
-  .ejemplo{position:absolute;right:22px;bottom:12px;font-size:10px;color:#8da0ab}
+  .medio :global(img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .medio::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,15,.55) 0%,rgba(14,14,15,0) 32%,rgba(14,14,15,0) 80%,rgba(14,14,15,.6) 100%)}
+  .medio h3{z-index:1;position:absolute;left:22px;top:22px;font-size:clamp(24px,2.2vw,32px);max-width:16ch}
+  .pie{z-index:1;position:absolute;left:22px;bottom:12px;font-size:11px;color:#c9d2d8}
+  .ejemplo{z-index:1;position:absolute;right:22px;bottom:12px;font-size:10px;color:#8da0ab}
   .panel{background:var(--color-claro);position:absolute;right:20px;top:23px;bottom:-17px;width:min(400px,36vw);padding:22px 22px 28px;z-index:1}
   .panel>.mono{display:block}
   .panel ul{list-style:none;margin:56px 0 0;padding:0}
@@ -52,7 +56,7 @@ import { proyectos as p } from '../data/sitio';
   .todos .boton{margin:0}
   .otro{display:grid;grid-template-columns:180px 1fr;gap:22px;padding:22px}
   .mini{position:relative;height:190px;background:#2a2a2d}
-  .mini canvas{position:absolute;inset:0;width:100%;height:100%}
+  .mini :global(img){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .otro h3{font-size:22px;color:var(--color-negro)}
   .otro p{margin:8px 0 0;font-size:14.5px;max-width:42ch}
   @media (max-width:820px){
