@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosapi · Propuesta de rediseño</title>
+<meta name="description" content="Propuesta de rediseño del sitio de Cosapi: ingeniería, construcción, minería, concesiones e inmobiliaria. Demostración no oficial.">
+<style>
+@font-face{font-family:Archivo;font-weight:400;font-display:swap;src:url(fonts/archivo-400.ttf) format("truetype")}
+@font-face{font-family:Archivo;font-weight:600;font-display:swap;src:url(fonts/archivo-600.ttf) format("truetype")}
+@font-face{font-family:Archivo;font-weight:800;font-display:swap;src:url(fonts/archivo-800.ttf) format("truetype")}
+:root{
+  --ink:#0f1d26; --ink-2:#3b4a55; --paper:#f4f2ed; --concrete:#e6e2d8; --line:#cfc9bb;
+  --blue:#0a6aa1; --blue-deep:#0a4a72; --sky:#6cc3ee; --amber:#f2a900;
+  --pad:clamp(20px,5vw,72px); --max:1240px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+::selection{background:var(--amber);color:var(--ink)}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 14px;z-index:99}
+.skip:focus{left:8px}
+h1,h2,h3{margin:0;font-weight:800;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0;max-width:68ch;text-wrap:pretty}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+
+/* Aviso de propuesta */
+.aviso{background:var(--ink);color:#e9edf0;font-size:.8125rem;text-align:center;padding:8px var(--pad)}
+.aviso b{color:var(--amber);font-weight:600}
+
+/* Utilidades corporativas */
+.util{background:var(--concrete);border-bottom:1px solid var(--line);font-size:.8125rem}
+.util ul{display:flex;gap:4px 22px;flex-wrap:wrap;justify-content:flex-end;list-style:none;margin:0;padding:8px 0}
+.util a{text-decoration:none;color:var(--ink-2);padding:4px 0;display:inline-block}
+.util a:hover{color:var(--blue);text-decoration:underline}
+
+/* Cabecera */
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px}
+.marca{font-weight:800;font-size:1.5rem;letter-spacing:.14em;text-decoration:none;display:flex;align-items:center;gap:12px}
+.marca i{display:block;width:26px;height:26px;border:3px solid var(--blue);border-radius:50%;position:relative}
+.marca i::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--amber)}
+nav.main ul{display:flex;gap:clamp(16px,2.4vw,36px);list-style:none;margin:0;padding:0}
+nav.main a{text-decoration:none;font-weight:600;font-size:.95rem;padding:10px 0;display:inline-block;border-bottom:2px solid transparent;transition:border-color .25s var(--ease)}
+nav.main a:hover{border-color:var(--amber)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 1rem/1 Archivo,sans-serif;padding:16px 22px;border-radius:2px;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer;transition:background .25s var(--ease),color .25s var(--ease),transform .25s var(--ease)}
+.btn:hover{background:var(--amber);color:var(--ink);border-color:var(--ink)}
+.btn.sec{background:transparent;color:var(--ink)}
+.btn.sec:hover{background:var(--ink);color:#fff}
+.burger{display:none;background:none;border:2px solid var(--ink);padding:10px 14px;font:600 .9rem Archivo,sans-serif;border-radius:2px;cursor:pointer}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;min-height:min(86vh,820px);display:flex;align-items:flex-end;border-bottom:1px solid var(--line)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;width:100%;padding-top:80px;padding-bottom:clamp(36px,7vw,84px)}
+.hero h1{font-size:clamp(2.5rem,8.2vw,6rem);max-width:15ch}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p.lead{font-size:clamp(1.1rem,2vw,1.35rem);margin-top:22px;color:var(--ink-2);max-width:52ch}
+.hero .acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero .cota{position:absolute;right:var(--pad);top:24px;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);text-align:right;line-height:1.5}
+
+/* Secciones */
+section{padding:clamp(56px,9vw,120px) 0}
+.sec-h{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 48px;align-items:end;margin-bottom:clamp(28px,5vw,56px)}
+.sec-h h2{font-size:clamp(2rem,5vw,3.5rem)}
+.sec-h p{color:var(--ink-2)}
+
+/* Líneas de negocio */
+.lineas{border-top:2px solid var(--ink);list-style:none;margin:0;padding:0}
+.lineas li{border-bottom:1px solid var(--line)}
+.linea{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) 150px;gap:16px 40px;align-items:center;padding:28px 0;text-decoration:none;position:relative;transition:padding .4s var(--ease),background .3s}
+.linea:hover{background:var(--concrete);padding-left:16px;padding-right:16px}
+.linea h3{font-size:clamp(1.5rem,3vw,2.25rem)}
+.linea small{display:block;font-weight:600;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+.linea p{color:var(--ink-2);font-size:1rem}
+.linea canvas{width:150px;height:96px;border:1px solid var(--line);background:var(--paper)}
+.linea .go{position:absolute;right:0;top:28px;font-weight:600}
+
+/* Obras */
+.obras{background:var(--ink);color:#eef2f4}
+.obras .sec-h p{color:#b9c6cf}
+.obras h2 em{font-style:normal;color:var(--amber)}
+.lista-obras{list-style:none;margin:0;padding:0;border-top:1px solid #34495a}
+.lista-obras li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,4fr);gap:8px 32px;padding:22px 0;border-bottom:1px solid #34495a;align-items:baseline}
+.lista-obras b{font-size:clamp(1.25rem,2.4vw,1.75rem);font-weight:800;letter-spacing:-.01em}
+.lista-obras span{color:#b9c6cf;font-size:.95rem}
+.tag{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--sky)}
+
+/* Cómo trabajamos */
+.como{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:48px;align-items:start}
+.como h2{font-size:clamp(2rem,5vw,3.5rem);margin-bottom:24px}
+.como .txt p+p{margin-top:16px}
+.cert{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cert li{border:1px solid var(--ink);padding:18px;display:grid;gap:4px;background:var(--paper)}
+.cert b{font-size:1.5rem;font-weight:800;line-height:1}
+.cert span{font-size:.88rem;color:var(--ink-2)}
+.cert-cap{margin-top:14px;font-size:.88rem;color:var(--ink-2)}
+
+/* Novedades */
+.nov{background:var(--concrete)}
+.nov-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px}
+.noticia{display:grid;grid-template-columns:76px 1fr;gap:16px 22px;padding:24px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.noticia:first-of-type{border-top:2px solid var(--ink)}
+.noticia time{font-weight:800;font-size:2rem;line-height:.95;text-align:center}
+.noticia time small{display:block;font-size:.8rem;letter-spacing:.1em;color:var(--blue)}
+.noticia h3{font-size:1.4rem;margin-bottom:6px}
+.noticia p{color:var(--ink-2);font-size:.98rem}
+.noticia:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--amber)}
+.lado{border-top:2px solid var(--ink)}
+.lado .item{padding:22px 0;border-bottom:1px solid var(--line)}
+.lado h3{font-size:1.2rem;margin:4px 0 8px}
+.lado .item p{font-size:.95rem;color:var(--ink-2)}
+.lado a.l{display:inline-block;margin-top:10px;font-weight:600}
+.docs{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.docs a{border:1px solid var(--ink);padding:10px 14px;font-weight:600;font-size:.92rem;text-decoration:none;background:var(--paper)}
+.docs a:hover{background:var(--ink);color:#fff}
+
+/* Sostenibilidad */
+.pilares{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.pilar{padding:28px 32px 28px 0;border-bottom:1px solid var(--line)}
+.pilar:nth-child(even){padding-left:32px;padding-right:0;border-left:1px solid var(--line)}
+.pilar h3{font-size:1.5rem;margin-bottom:8px}
+.pilar p{color:var(--ink-2)}
+
+/* Contacto / pie */
+footer{background:var(--ink);color:#dfe7ec;padding:clamp(48px,7vw,88px) 0 28px}
+footer h2{font-size:clamp(1.8rem,4.4vw,3rem);max-width:18ch}
+.f-grid{display:grid;grid-template-columns:minmax(0,5fr) repeat(3,minmax(0,2fr));gap:40px;margin-top:48px}
+footer h3{font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sky);margin-bottom:12px;font-weight:600}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline;color:#fff}
+footer .btn{background:var(--amber);color:var(--ink);border-color:var(--amber)}
+footer .btn:hover{background:#fff;border-color:#fff}
+.legal{margin-top:48px;padding-top:20px;border-top:1px solid #34495a;font-size:.84rem;color:#9fb0bc;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+details.notas{background:var(--paper);color:var(--ink);padding:18px 22px;margin-top:36px;border-left:0;border:1px dashed var(--line)}
+details.notas summary{font-weight:600;cursor:pointer}
+details.notas ul{margin:12px 0 0;padding-left:20px;display:block}
+details.notas li{margin:6px 0;color:var(--ink-2)}
+
+/* Revelado al hacer scroll: una sola entrada, sin efectos repetidos por sección */
+
+@media (max-width:900px){
+  .util ul{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap}
+  nav.main{position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--line);display:none;padding:8px var(--pad) 20px}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:0}
+  nav.main a{display:block;padding:14px 0;font-size:1.1rem;border-bottom:1px solid var(--line)}
+  .burger{display:inline-block}
+  .bar>.btn{display:none}
+  .sec-h,.como,.nov-grid{grid-template-columns:1fr}
+  .linea{grid-template-columns:1fr;padding:24px 0}
+  .linea canvas{width:100%;height:84px}
+  .linea .go{display:none}
+  .lista-obras li{grid-template-columns:1fr;gap:4px;padding:18px 0}
+  .pilares{grid-template-columns:1fr}
+  .pilar,.pilar:nth-child(even){padding:24px 0;border-left:0}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .f-grid>div:first-child{grid-column:1/-1}
+  .hero .cota{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="aviso"><b>Propuesta de rediseño de demostración.</b> No es el sitio oficial de Cosapi. Textos tomados de su sitio público; sin fotos ni logotipos oficiales.</div>
+<div class="util"><div class="wrap"><ul aria-label="Accesos rápidos">
+  <li><a href="https://unete.cosapi.com.pe/search/?createNewAlert=false&q=">Trabaja con nosotros</a></li>
+  <li><a href="https://www.cosapi.com.pe/Site/Index.aspx?aID=21">Proveedores</a></li>
+  <li><a href="http://docelectronicos.cosapi.com.pe/webcomprobantes/Formularios/frmInicio.aspx">Comprobantes electrónicos</a></li>
+  <li><a href="http://intranet.cosapi.com.pe/intranet">Intranet</a></li>
+  <li><a href="https://www.cosapiteescucha.com/">Canal ético</a></li>
+</ul></div></div>
+
+<header class="top"><div class="wrap bar">
+  <a class="marca" href="#"><i aria-hidden="true"></i>COSAPI</a>
+  <button class="burger" aria-expanded="false" aria-controls="menu">Menú</button>
+  <nav class="main" id="menu" aria-label="Principal"><ul>
+    <li><a href="#lineas">Líneas de negocio</a></li>
+    <li><a href="#obras">Obras</a></li>
+    <li><a href="#como">Cómo construimos</a></li>
+    <li><a href="#novedades">Novedades</a></li>
+    <li><a href="#sostenibilidad">Sostenibilidad</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul></nav>
+  <a class="btn" href="#contacto">Contáctanos</a>
+</div></header>
+
+<main id="contenido">
+<section class="hero" style="padding:0" aria-labelledby="h1">
+  <canvas id="relieve" aria-hidden="true"></canvas>
+  <p class="cota" aria-hidden="true">Lima, Perú<br>Más de 60 años · 13 países</p>
+  <div class="wrap">
+    <h1 id="h1">Ingeniería y construcción <em>peruana</em>, a escala de país.</h1>
+    <p class="lead">Desde hace más de 60 años levantamos minas, aeropuertos, carreteras, hospitales y vivienda. Un solo equipo desde el diseño hasta la entrega.</p>
+    <div class="acc">
+      <a class="btn" href="#lineas">Conoce lo que hacemos</a>
+      <a class="btn sec" href="https://unete.cosapi.com.pe/search/?createNewAlert=false&q=">Trabaja con nosotros</a>
+    </div>
+  </div>
+</section>
+
+<section id="lineas" aria-labelledby="t-lineas">
+  <div class="wrap">
+    <div class="sec-h"><h2 id="t-lineas">Cuatro negocios y una filial, una misma manera de construir</h2>
+    <p>Cosapi ofrece ingeniería y construcción, servicios mineros, concesiones de infraestructura y desarrollos inmobiliarios, en el Perú y en Chile.</p></div>
+    <ul class="lineas">
+      <li><a class="linea" href="https://www.cosapi.com.pe/Site/Index.aspx?aID=11"><div><small>Ingeniería y construcción</small><h3>Proyectos grandes y complejos</h3></div><p>Equipos de ingeniería, procura y construcción integrados desde el inicio del proyecto. Cinco unidades: edificaciones, infraestructura, plantas industriales, ingeniería e internacional.</p><canvas data-seed="3" aria-hidden="true"></canvas></a></li>
+      <li><a class="linea" href="https://www.cosapi.com.pe/Site/Index.aspx?aID=974"><div><small>Minería</small><h3>Movimiento de tierras y tajo abierto</h3></div><p>Cosapi Minería se especializa en grandes movimientos de tierra y explotación de minas a tajo abierto, con relaciones de largo plazo con sus clientes.</p><canvas data-seed="11" aria-hidden="true"></canvas></a></li>
+      <li><a class="linea" href="https://www.cosapi.com.pe/Site/Index.aspx?aID=973"><div><small>Concesiones</small><h3>Infraestructura y servicios públicos</h3></div><p>Parte del consorcio de la Línea 2 del Metro de Lima y Callao, y de la concesión Majes Siguas en Arequipa, por una inversión de US$405 millones.</p><canvas data-seed="21" aria-hidden="true"></canvas></a></li>
+      <li><a class="linea" href="https://www.cosapi.com.pe/Site/Index.aspx?aID=971"><div><small>Inmobiliaria</small><h3>Vivienda que mejora la ciudad</h3></div><p>Promueve y administra proyectos de vivienda en Lima, como Duplo en Breña, Nesta en Jesús María y Velia en Lince.</p><canvas data-seed="34" aria-hidden="true"></canvas></a></li>
+      <li><a class="linea" href="https://www.cosapi.com.pe/Site/Index.aspx?aID=2505"><div><small>Cosapi Chile</small><h3>Misma cultura, otro país</h3></div><p>Proyectos mineros como Quebrada Blanca I y II y edificaciones de alta complejidad, con tecnologías y modelos colaborativos.</p><canvas data-seed="47" aria-hidden="true"></canvas></a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="obras" class="obras" aria-labelledby="t-obras">
+  <div class="wrap">
+    <div class="sec-h"><h2 id="t-obras">Obras que ya <em>conoces</em></h2>
+    <p>Algunos de los proyectos más emblemáticos del país, del sector privado y del público.</p></div>
+    <ul class="lista-obras">
+      <li><b>Proyecto minero Antamina</b><span class="tag">Minería</span><span>Uno de los proyectos mineros más importantes del Perú.</span></li>
+      <li><b>Jockey Plaza Shopping Center</b><span class="tag">Edificaciones</span><span>El centro comercial más grande del país en ventas.</span></li>
+      <li><b>Aeropuerto Internacional de Lima</b><span class="tag">Infraestructura</span><span>Modernización del principal terminal aéreo del país.</span></li>
+      <li><b>Carreteras del Perú</b><span class="tag">Infraestructura</span><span>1,187 km construidos y 1,975 km conservados.</span></li>
+      <li><b>Sede del Banco Interbank</b><span class="tag">Edificaciones</span><span>Construcción de su sede corporativa.</span></li>
+      <li><b>Línea 2 del Metro de Lima y Callao</b><span class="tag">Concesiones</span><span>Parte del consorcio adjudicatario de la concesión.</span></li>
+      <li><b>Nuevo Hospital de Huarmey</b><span class="tag">En marcha</span><span>Categoría II-1, por obras por impuestos, con metodología VDC.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="como" aria-labelledby="t-como">
+  <div class="wrap como">
+    <div class="txt">
+      <h2 id="t-como">Diseñar y construir en un solo equipo</h2>
+      <p>Cosapi integra equipos multidisciplinarios de ingeniería, procura y construcción desde el inicio del ciclo de vida del proyecto. El resultado son diseños más eficientes y una construcción más limpia y productiva.</p>
+      <p>Con una capacidad operativa real de 26 millones de horas hombre al año, la gente de Cosapi enfrenta cada proyecto con una mentalidad integradora, incluso en las condiciones más difíciles.</p>
+      <div class="acc" style="display:flex;gap:12px;margin-top:28px;flex-wrap:wrap"><a class="btn sec" href="https://www.cosapi.com.pe/Site/Index.aspx?aID=11">Ver Ingeniería y Construcción</a></div>
+    </div>
+    <div class="">
+      <ul class="cert" aria-label="Certificaciones">
+        <li><b>ISO 9001</b><span>Calidad</span></li>
+        <li><b>ISO 14001</b><span>Medio ambiente</span></li>
+        <li><b>ISO 45001</b><span>Seguridad y salud en el trabajo</span></li>
+        <li><b>ISO 37001</b><span>Sistema de gestión antisoborno</span></li>
+      </ul>
+      <p class="cert-cap">Reconocida en reputación corporativa, atracción de talento y responsabilidad social (Merco) en su sector.</p>
+    </div>
+  </div>
+</section>
+
+<section id="novedades" class="nov" aria-labelledby="t-nov">
+  <div class="wrap">
+    <div class="sec-h"><h2 id="t-nov">Novedades</h2><p>Lo último de nuestros proyectos y de la compañía.</p></div>
+    <div class="nov-grid">
+      <div>
+        <a class="noticia" href="https://www.cosapi.com.pe/Site/Index.aspx?aID=2749"><time datetime="2025-11-16">16<small>NOV</small></time><div><h3>AutoSUN: de la innovación a la operación en Cosapi</h3><p>La iniciativa financiada por la Aceleradora de Cosapiens ya está operativa en las cuatro sociedades de Cosapi y ayuda a mejorar la productividad y reducir los tiempos de procesamiento de facturas.</p></div></a>
+        <a class="noticia" href="https://www.cosapi.com.pe/Site/Index.aspx?aID=2748"><time datetime="2025-10-23">23<small>OCT</small></time><div><h3>Manos maestras que construyen grandes proyectos</h3><p>Doble celebración en el proyecto Bosqo de Cosapi Inmobiliaria.</p></div></a>
+        <p style="margin-top:18px"><a href="https://www.cosapi.com.pe/Site/Index.aspx?aID=40" style="font-weight:600">Ver todas las noticias →</a></p>
+      </div>
+      <aside class="lado" aria-label="Documentos">
+        <div class="item"><span class="tag" style="color:var(--blue)">Proyecto en marcha</span><h3>Mejoramiento del Hospital de Huarmey</h3><p>Cosapi construye el nuevo hospital categoría II-1 bajo el mecanismo de obras por impuestos.</p><a class="l" href="https://www.cosapi.com.pe/Site/Index.aspx?aID=2541">Ver proyecto →</a></div>
+        <div class="item"><span class="tag" style="color:var(--blue)">Publicaciones</span><h3>Memoria integrada 2025 y revista Cuadrilla</h3><div class="docs"><a href="https://www.cosapi.com.pe/Upload/revista/archivo/memoria_integrada_2025.pdf">Memoria anual 2025 (PDF)</a><a href="https://www.cosapi.com.pe/Upload/boletin/archivo/cuadrilla_193_redes.pdf">Cuadrilla 193 (PDF)</a></div></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="sostenibilidad" aria-labelledby="t-sos">
+  <div class="wrap">
+    <div class="sec-h"><h2 id="t-sos">Construir bien incluye cuidar a las personas y al entorno</h2><p>Desde 2013 Cosapi maneja compromisos de responsabilidad social, seguridad y salud, medio ambiente y patrimonio cultural.</p></div>
+    <div class="pilares">
+      <div class="pilar"><h3>Seguridad y salud ocupacional</h3><p>Política, indicadores y compromisos de seguridad y salud en los proyectos.</p><p style="margin-top:8px"><a href="https://www.cosapi.com.pe/Site/Index.aspx?aID=77">Conocer más</a></p></div>
+      <div class="pilar"><h3>Comunidades</h3><p>Cómo trabajamos con las comunidades cercanas a nuestros proyectos.</p><p style="margin-top:8px"><a href="https://www.cosapi.com.pe/Site/Index.aspx?aID=78">Conocer más</a></p></div>
+      <div class="pilar"><h3>Respeto por el medio ambiente</h3><p>Política y prácticas de cuidado ambiental, con sistema certificado ISO 14001.</p><p style="margin-top:8px"><a href="https://www.cosapi.com.pe/Site/Index.aspx?aID=79">Conocer más</a></p></div>
+      <div class="pilar"><h3>Desarrollo personal y profesional</h3><p>La gente es su principal activo. Valores: innovación, liderazgo, espíritu de equipo e integridad.</p><p style="margin-top:8px"><a href="https://www.cosapi.com.pe/Site/Index.aspx?aID=80">Conocer más</a></p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contacto">
+  <div class="wrap">
+    <h2>¿Tienes un proyecto en mente?</h2>
+    <div class="f-grid">
+      <div><p style="max-width:40ch;color:#b9c6cf">Escríbenos y te derivamos con la línea de negocio correcta.</p><p style="margin-top:20px"><a class="btn" href="mailto:comunicaciones@cosapi.com.pe">comunicaciones@cosapi.com.pe</a></p></div>
+      <div><h3>Nosotros</h3><ul>
+        <li><a href="https://www.cosapi.com.pe/Site/Index.aspx?aID=7">Quiénes somos</a></li>
+        <li><a href="https://www.cosapi.com.pe/Site/Index.aspx?aID=2478">Propósito y valores</a></li>
+        <li><a href="https://www.cosapi.com.pe/Site/Index.aspx?aID=2249">Directorio</a></li>
+        <li><a href="https://www.cosapi.com.pe/Site/Index.aspx?aID=2252">Gerencia</a></li></ul></div>
+      <div><h3>Inversionistas</h3><ul>
+        <li><a href="https://www.cosapi.com.pe/Site/Index.aspx?aID=2312">Memoria anual</a></li>
+        <li><a href="https://www.cosapi.com.pe/Site/Index.aspx?aID=2318">Estados financieros</a></li>
+        <li><a href="https://www.cosapi.com.pe/Site/Index.aspx?aID=2696">Clasificación de riesgo</a></li>
+        <li><a href="https://www.cosapi.com.pe/Site/Index.aspx?aID=2416">Gobierno corporativo</a></li></ul></div>
+      <div><h3>Ética y cumplimiento</h3><ul>
+        <li><a href="https://www.cosapi.com.pe/Site/Index.aspx?aID=2301">Ética y buenas prácticas</a></li>
+        <li><a href="https://www.cosapi.com.pe/Site/Index.aspx?aID=2305">Políticas corporativas</a></li>
+        <li><a href="https://www.cosapi.com.pe/Site/Index.aspx?aID=2310">Certificaciones</a></li>
+        <li><a href="https://www.cosapiteescucha.com/">Canal ético</a></li></ul></div>
+    </div>
+    <details class="notas"><summary>Notas de la propuesta (para el equipo)</summary><ul>
+      <li>Todos los textos y cifras salen del sitio público actual de Cosapi; hay que validarlos con ellos antes de publicar (por ejemplo, años de trayectoria, certificaciones vigentes y posición en Merco).</li>
+      <li>No usa fotos ni logotipos oficiales. El relieve de líneas de nivel es ilustración generada; en la versión final entrarían fotos reales de obra.</li>
+      <li>Se conservan todos los accesos funcionales actuales: proveedores, comprobantes, intranet, canal ético y empleo.</li>
+      <li>Pendiente: páginas internas (proyectos, noticias, directorio) y buscador.</li>
+    </ul></details>
+    <div class="legal"><span>© Propuesta de rediseño de demostración. Cosapi es marca de sus titulares.</span><a href="https://www.cosapi.com.pe/">Ir al sitio oficial</a></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* Menú móvil */
+  var b=document.querySelector('.burger'),m=document.getElementById('menu');
+  b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+  m.addEventListener('click',function(e){if(e.target.tagName==='A'){m.classList.remove('open');b.setAttribute('aria-expanded',false)}});
+
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  /* Relieve: curvas de nivel (marching squares) sobre un campo suave */
+  function rng(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646}}
+  function makeField(seed){
+    var r=rng(seed*7919+13),w=[];
+    for(var i=0;i<5;i++)w.push({a:.5+r()*.6,k:.6+r()*1.6,t:r()*6.28,p:r()*6.28,s:(r()-.5)*.35});
+    return function(x,y,t,px,py){
+      var v=0;for(var i=0;i<w.length;i++){var q=w[i];v+=q.a*Math.sin(q.k*(x*Math.cos(q.t)+y*Math.sin(q.t))*3+q.p+q.s*t)}
+      if(px!==undefined){var dx=x-px,dy=y-py;v+=1.5*Math.exp(-(dx*dx+dy*dy)*14)}
+      return v;
+    };
+  }
+  function draw(cv,f,t,px,py,cols,levels,lw,col){
+    var dpr=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight;
+    if(!W||!H)return;
+    if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+    var c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
+    var rows=Math.max(8,Math.round(cols*H/W)),g=[],i,j;
+    for(j=0;j<=rows;j++){g[j]=[];for(i=0;i<=cols;i++)g[j][i]=f(i/cols*(W/H>1?W/H:1),j/rows*(W/H>1?1:H/W),t,px,py)}
+    var sx=W/cols,sy=H/rows;c.lineWidth=lw;c.lineJoin='round';
+    for(var L=0;L<levels;L++){
+      var lv=-2.6+L*(5.2/levels);
+      c.strokeStyle=col(L,levels);c.beginPath();
+      for(j=0;j<rows;j++)for(i=0;i<cols;i++){
+        var a=g[j][i],b=g[j][i+1],d=g[j+1][i],e=g[j+1][i+1];
+        var k=(a>lv?8:0)|(b>lv?4:0)|(e>lv?2:0)|(d>lv?1:0);if(k===0||k===15)continue;
+        var x0=i*sx,y0=j*sy;
+        var T=[x0+sx*(lv-a)/(b-a),y0],R=[x0+sx,y0+sy*(lv-b)/(e-b)],B=[x0+sx*(lv-d)/(e-d),y0+sy],Lf=[x0,y0+sy*(lv-a)/(d-a)];
+        var s;
+        switch(k){case 1:case 14:s=[[Lf,B]];break;case 2:case 13:s=[[B,R]];break;case 3:case 12:s=[[Lf,R]];break;
+          case 4:case 11:s=[[T,R]];break;case 6:case 9:s=[[T,B]];break;case 7:case 8:s=[[Lf,T]];break;
+          case 5:s=[[Lf,T],[B,R]];break;case 10:s=[[Lf,B],[T,R]];break}
+        for(var n=0;n<s.length;n++){c.moveTo(s[n][0][0],s[n][0][1]);c.lineTo(s[n][1][0],s[n][1][1])}
+      }
+      c.stroke();
+    }
+  }
+  /* Hero animado */
+  var hero=document.getElementById('relieve'),F=makeField(5),px,py,t=0,vis=true,last=0;
+  var colHero=function(L,n){var m=L%5===0;return m?'rgba(10,106,161,.55)':'rgba(10,106,161,.2)'};
+  function frame(ts){
+    if(vis&&ts-last>40){last=ts;t+=.04;draw(hero,F,t,px,py,110,22,1,colHero)}
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  if(hero){
+    draw(hero,F,0,undefined,undefined,110,22,1,colHero);
+    if(!reduce){
+      requestAnimationFrame(frame);
+      new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(hero);
+      hero.parentNode.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect(),W=r.width,H=r.height;px=(e.clientX-r.left)/r.width*(W/H>1?W/H:1);py=(e.clientY-r.top)/r.height*(W/H>1?1:H/W)});
+      hero.parentNode.addEventListener('pointerleave',function(){px=undefined;py=undefined});
+    }
+    addEventListener('resize',function(){draw(hero,F,t,px,py,110,22,1,colHero)});
+  }
+  /* Miniaturas estáticas por línea de negocio */
+  document.querySelectorAll('canvas[data-seed]').forEach(function(cv){
+    var f=makeField(+cv.dataset.seed);
+    var go=function(){draw(cv,f,0,undefined,undefined,60,16,1,function(L){return L%4===0?'rgba(10,106,161,.8)':'rgba(10,106,161,.35)'})};
+    go();addEventListener('resize',go);
+  });
+})();
+</script>
+</body>
+</html>
