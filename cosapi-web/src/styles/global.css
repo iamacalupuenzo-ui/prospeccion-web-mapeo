@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@fontsource-variable/hanken-grotesk";
+@import "@fontsource-variable/inter-tight";
 @import "@fontsource/space-mono/400.css";
 @import "@fontsource/space-mono/700.css";
 
@@ -10,7 +10,7 @@
   --color-texto: #373739;
   --color-acento: #00a4e4;
   --color-acento-osc: #0a6a96;
-  --font-titulo: "Hanken Grotesk Variable", system-ui, sans-serif;
+  --font-titulo: "Inter Tight Variable", system-ui, sans-serif;
   --font-mono: "Space Mono", ui-monospace, monospace;
   --ease-entrada: cubic-bezier(.14,.9,.34,.94);
   --ease-io: cubic-bezier(.625,.05,0,1);
@@ -18,20 +18,53 @@
   --breakpoint-lg: 1100px;
 }
 :root{
-  --nav-h: 72px;
-  --pad: clamp(16px, 1.5vw + 8px, 32px);
-  --h1: clamp(42px, 6.4vw, 96px);
-  --h2: clamp(32px, 5.4vw, 78px);
-  --h2-m: clamp(34px, 5vw, 71px);
+  /* Escala medida en Prime a 1440 px (vw = 1440): h1 107.9, h2 87.7, h2m 71.3, cifra 58.1, fila 47.5, cuerpo-l 21.5, cuerpo 17.7, base 14.7 */
+  --nav-h: 66px;
+  /* Inter Tight es ~7 % más ancha que la grotesca de Prime: los títulos se reducen 6 % y el interlineado se compensa para conservar anchos, saltos y alturas */
+  --lh-t: 1.064;
+  --pad: 20px;
+  --h1: clamp(42px, 7.04vw, 122px);
+  --h2: clamp(36px, 5.72vw, 99px);
+  --h2-m: clamp(32px, 4.66vw, 81px);
+  --t-cifra: clamp(40px, 3.8vw, 66px);
+  --t-fila: clamp(26px, 3.1vw, 54px);
+  --t-lg: clamp(17px, 1.493vw, 26px);
+  --t-md: clamp(15px, 1.232vw, 21px);
+  --t-base: clamp(14px, 1.018vw, 17.6px);
+  --linea-osc: #373739;
+  --linea-clara: #c1bfbf;
+  --radio: 4px;
 }
 html{scroll-behavior:smooth;background:var(--color-negro)}
-body{margin:0;font-family:var(--font-titulo);font-size:clamp(14px,.9rem + .05vw,15px);line-height:1.5;color:#fff;background:var(--color-negro);-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:var(--font-titulo);font-size:var(--t-base);line-height:1.4;color:#fff;background:var(--color-negro);-webkit-font-smoothing:antialiased}
 img,svg,canvas{max-width:none}
 a{color:inherit}
 ::selection{background:var(--color-acento);color:#fff}
 :focus-visible{outline:3px solid var(--color-acento);outline-offset:3px}
-h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.015em;text-wrap:balance}
-.mono{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.01em}
+h1{letter-spacing:-.005em}
+.mono{font-family:var(--font-mono);font-size:12.15px;line-height:1;letter-spacing:.1em;text-transform:uppercase}
 .skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:10px 14px;z-index:99}
 .skip:focus{left:8px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Botón compartido (medido en Prime: alto 36, sangría 11/6, radio 4, ícono 24 con flecha que se desliza en diagonal) */
+.btn{--v:var(--color-negro);--vt:#fff;position:relative;display:inline-flex;align-items:center;gap:12px;height:36px;padding:0 6px 0 11px;border-radius:var(--radio);background:var(--v);color:var(--vt);font:500 14px/1 var(--font-titulo);text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.btn--blanco{--v:#fff;--vt:var(--color-negro)}
+.btn--grande{height:48px;padding:0 8px 0 15px;font-size:18px;gap:18px}
+.btn__i{position:relative;display:block;width:24px;height:24px;overflow:hidden;border-radius:var(--radio);background:var(--color-acento);color:#fff;flex:none}
+.btn--grande .btn__i{width:32px;height:32px}
+.btn__i svg{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;transition:transform .45s var(--ease-entrada)}
+.btn--grande .btn__i svg{width:21px;height:21px;margin:-10.5px 0 0 -10.5px}
+.btn__i svg+svg{transform:translate(-22px,22px)}
+:is(.btn,.golpe):hover .btn__i svg{transform:translate(22px,-22px)}
+:is(.btn,.golpe):hover .btn__i svg+svg{transform:none}
+@media (prefers-reduced-motion:reduce){.btn__i svg{transition:none}}
+
+/* Revelado de títulos por líneas con banda */
+html.anim [data-lineas]:not(.sl-ok){visibility:hidden}
+.sl-linea{display:block;position:relative;width:fit-content;max-width:100%}
+.sl-dentro{display:block}
+.sl-banda{position:absolute;inset:0;z-index:2;pointer-events:none;background:var(--banda,var(--color-acento))}
+.centrado{text-align:center}
+.centrado .sl-linea{margin-inline:auto}

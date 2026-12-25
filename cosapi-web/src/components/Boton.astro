@@ -1,0 +1,6 @@
+---
+import Flecha from './Flecha.astro';
+const { href, variante = 'oscuro', grande = false, class: c = '' } = Astro.props;
+const cl = ['btn', variante === 'blanco' ? 'btn--blanco' : '', grande ? 'btn--grande' : '', c].filter(Boolean).join(' ');
+---
+<a class={cl} href={href}><span><slot /></span><Flecha /></a>

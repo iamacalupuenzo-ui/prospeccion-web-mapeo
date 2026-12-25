@@ -1,7 +1,9 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
+import { CustomEase } from 'gsap/CustomEase';
 import { iniciarRelieve } from './relieve';
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, SplitText, CustomEase);
 const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
 iniciarRelieve(reducir);
 
@@ -20,10 +22,57 @@ document.querySelectorAll<HTMLElement>('[data-carrusel]').forEach((pista) => {
   pista.addEventListener('scroll', estado, { passive: true }); addEventListener('resize', estado); estado();
 });
 
-// Entradas por scroll (una sola familia, sin efectos distintos por sección)
+// Títulos: revelado por líneas con una banda de color que barre el texto (medido en Prime:
+// 1,3 s por línea, 0,27 s entre líneas, banda del 25 %, curva .43,.195,.02,1).
+const curva = CustomEase.create('lineas', '.43,.195,.02,1');
+const marcarListos = () => document.querySelectorAll('[data-lineas]').forEach((e) => e.classList.add('sl-ok'));
+function revelarLineas(el: HTMLElement) {
+  const DUR = 1.3, ESC = 0.27, BANDA = 25;
+  let lineas: { dentro: HTMLElement; banda: HTMLElement }[] = [], t = 0, activo = false;
+  const dibujar = (tt: number) => lineas.forEach((l, i) => {
+    const g = curva(Math.min(1, Math.max(0, (tt - i * ESC) / DUR)));
+    const h = Math.min(100, g * (100 + BANDA)), k = Math.max(0, g * (100 + BANDA) - BANDA);
+    l.dentro.style.clipPath = `inset(0% ${100 - k}% ${-10 * g}% 0%)`;
+    l.banda.style.clipPath = `inset(0% ${100 - h}% 0% ${k}%)`;
+  });
+  SplitText.create(el, {
+    type: 'lines', linesClass: 'sl-linea', autoSplit: true, aria: 'none',
+    onSplit(self) {
+      lineas = self.lines.map((ln) => {
+        const dentro = document.createElement('span'); dentro.className = 'sl-dentro';
+        while (ln.firstChild) dentro.appendChild(ln.firstChild);
+        const banda = document.createElement('span'); banda.className = 'sl-banda'; banda.setAttribute('aria-hidden', 'true');
+        ln.append(dentro, banda);
+        return { dentro, banda };
+      });
+      dibujar(t); el.classList.add('sl-ok');
+    },
+  });
+  const arrancar = () => {
+    if (activo) return; activo = true;
+    const total = DUR + (lineas.length - 1) * ESC, o = { v: 0 };
+    gsap.to(o, { v: total, duration: total, ease: 'none', onUpdate: () => { t = o.v; dibujar(t); }, onComplete: () => { t = 99; dibujar(t); } });
+  };
+  return arrancar;
+}
+
 if (!reducir) {
+  document.fonts.ready.then(() => {
+    document.querySelectorAll<HTMLElement>('[data-lineas]').forEach((el) => {
+      const go = revelarLineas(el);
+      if (el.tagName === 'H1') setTimeout(go, 150);
+      else ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: go });
+    });
+  });
+  setTimeout(marcarListos, 4000);
   gsap.utils.toArray<HTMLElement>('[data-entrada]').forEach((el) => {
     gsap.fromTo(el, { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: 1.1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
   });
-  gsap.from('[data-titulo]', { yPercent: 18, autoAlpha: 0, duration: 1.3, ease: 'power3.out', delay: .25 });
+}
+
+// Foto del proyecto destacado: desplazamiento lento respecto al scroll (en Prime la imagen es 10 % mayor que su caja)
+if (!reducir) {
+  document.querySelectorAll<HTMLElement>('.destacado .medio img').forEach((img) => {
+    gsap.fromTo(img, { yPercent: -4 }, { yPercent: 4, ease: 'none', scrollTrigger: { trigger: img.closest('.destacado')!, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
 }

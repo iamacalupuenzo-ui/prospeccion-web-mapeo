@@ -1,18 +1,17 @@
 ---
 import { empleo as e } from '../data/sitio';
+import Boton from './Boton.astro';
 ---
 <section class="empleo" id="empleo" aria-labelledby="t-emp">
-  <span class="mono">Empleo</span>
-  <h2 id="t-emp" data-entrada>{e.titulo}</h2>
-  <p>{e.texto}</p>
-  <a class="boton" href={e.href}>{e.boton} <span class="flecha" aria-hidden="true">→</span></a>
+  <span class="mono" data-lineas style="--banda:var(--color-acento)">Empleo</span>
+  <h2 id="t-emp" data-lineas class="centrado">{e.titulo}</h2>
+  <p data-entrada>{e.texto}</p>
+  <Boton href={e.href} grande>{e.boton}</Boton>
 </section>
 <style>
-  .empleo{background:var(--color-claro);color:var(--color-texto);text-align:center;padding:clamp(72px,10vw,140px) var(--pad);display:flex;flex-direction:column;align-items:center;gap:16px}
-  .mono{color:var(--color-acento-osc)}
-  h2{font-size:var(--h2-m);line-height:1.02;color:var(--color-negro);max-width:16ch}
-  p{margin:0;max-width:40ch}
-  .boton{display:inline-flex;align-items:center;gap:10px;background:var(--color-negro);color:#fff;padding:12px 10px 12px 18px;border-radius:5px;text-decoration:none;font-weight:500;margin-top:12px;transition:background .25s}
-  .boton:hover{background:var(--color-acento-osc)}
-  .flecha{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:4px;background:var(--color-acento);color:#fff}
+  .empleo{background:var(--color-claro);color:var(--color-texto);text-align:center;padding:clamp(88px,15.3vw,220px) var(--pad);display:flex;flex-direction:column;align-items:center}
+  .mono{color:var(--color-texto)}
+  h2{margin-top:22px;font-size:var(--h2-m);line-height:var(--lh-t);color:var(--color-negro);max-width:none;display:block}
+  p{margin:29px 0 0;font-size:var(--t-lg);line-height:1.4;letter-spacing:.02em;max-width:447px}
+  .empleo :global(.btn){margin-top:29px}
 </style>

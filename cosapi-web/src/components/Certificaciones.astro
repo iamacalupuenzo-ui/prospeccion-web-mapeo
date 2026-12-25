@@ -1,21 +1,24 @@
 ---
 import { certificaciones as c } from '../data/sitio';
+const partir = (t: string) => t.split(' · ');
 ---
 <section class="cert" aria-labelledby="t-cert">
-  <h2 id="t-cert" data-entrada>{c.titulo}</h2>
-  <p>{c.texto}</p>
+  <h2 id="t-cert" data-lineas class="centrado">{c.titulo}</h2>
+  <p data-entrada>{c.texto}</p>
   <div class="cinta" aria-hidden="true">
-    {[0, 1].map(() => <ul class="fila">{[...c.items, ...c.items].map((i) => <li class="mono">{i}</li>)}</ul>)}
+    {[0, 1].map(() => <ul class="fila">{[...c.items, ...c.items, ...c.items].map((i) => { const [a, b] = partir(i); return <li><span class="mono">{a}</span><small>{b}</small></li>; })}</ul>)}
   </div>
   <ul class="sr">{c.items.map((i) => <li>{i}</li>)}</ul>
 </section>
 <style>
-  .cert{position:relative;background:var(--color-negro);padding:clamp(64px,9vw,120px) 0 0;text-align:center;overflow:hidden}
-  h2{font-size:var(--h2-m);line-height:1.02;padding:0 var(--pad)}
-  p{margin:14px auto clamp(40px,5vw,72px);color:#b8bcc0;padding:0 var(--pad)}
-  .cinta{display:flex;border-block:1px solid #3a3a3d}
-  .fila{display:flex;flex:none;min-width:100%;list-style:none;margin:0;padding:0;animation:c 40s linear infinite}
-  li{flex:none;padding:26px 44px;border-right:1px solid #3a3a3d;color:#c9d2d8;white-space:nowrap}
+  .cert{position:relative;background:var(--color-negro);padding:clamp(88px,15.3vw,220px) 0;text-align:center;overflow:hidden}
+  h2{font-size:var(--h2-m);line-height:var(--lh-t);padding:0 var(--pad);display:block;margin-inline:auto}
+  p{margin:clamp(14px,2vw,29px) auto 0;color:#b4b4b4;padding:0 var(--pad);font-size:var(--t-lg);line-height:1.2;letter-spacing:.02em}
+  .cinta{display:flex;margin-top:clamp(32px,4vw,58px)}
+  .fila{display:flex;flex:none;min-width:100%;list-style:none;margin:0;padding:0 22px 0 0;gap:22px;animation:c 50s linear infinite;justify-content:flex-start}
+  .cinta:hover .fila{animation-play-state:paused}
+  li{flex:none;width:clamp(170px,13.9vw,200px);height:68px;display:flex;flex-direction:column;justify-content:center;gap:5px;border:1px solid rgba(255,255,255,.1);border-radius:var(--radio);color:#fff}
+  small{font-size:12px;color:#b4b4b4;line-height:1}
   @keyframes c{to{transform:translateX(-100%)}}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 </style>

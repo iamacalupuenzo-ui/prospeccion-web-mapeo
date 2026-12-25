@@ -16,10 +16,10 @@ export const portada = {
 };
 
 export const cifras = [
-  { n: '60+', t: 'años de trayectoria', d: 'Empresa de ingeniería y construcción líder de capital nacional.' },
-  { n: '13', t: 'países', d: 'Proyectos desarrollados en el Perú y en el exterior.' },
-  { n: '26 M', t: 'horas hombre al año', d: 'Capacidad operativa real de Cosapi Ingeniería y Construcción.' },
-  { n: '5', t: 'unidades de negocio', d: 'Edificaciones, infraestructura, plantas industriales, ingeniería e internacional.' },
+  { n: '60+', t: 'años de trayectoria', h: 'Trayectoria sostenida.', d: 'Empresa de ingeniería y construcción líder de capital nacional.' },
+  { n: '13', t: 'países', h: 'Presencia internacional.', d: 'Proyectos desarrollados en el Perú y en el exterior.' },
+  { n: '26 M', t: 'horas hombre al año', h: 'Capacidad de ejecución.', d: 'Capacidad operativa real de Cosapi Ingeniería y Construcción.' },
+  { n: '5', t: 'unidades de negocio', h: 'Un solo equipo.', d: 'Edificaciones, infraestructura, plantas industriales, ingeniería e internacional.' },
 ];
 
 export const lineas = {
@@ -36,6 +36,7 @@ export const lineas = {
 
 export const obras = {
   titulo: 'Obras que ya conoces',
+  texto: 'Minas, aeropuertos, hospitales y centros comerciales.',
   items: ['Antamina', 'Jockey Plaza', 'Aeropuerto Internacional de Lima', 'Sede del Banco Interbank', 'Línea 2 del Metro de Lima y Callao', 'Majes Siguas', 'Quebrada Blanca I y II', 'Hospital de Huarmey'],
 };
 
@@ -82,8 +83,8 @@ export const empleo = {
 export const noticias = {
   etiqueta: 'Novedades',
   items: [
-    { fecha: '16 NOV', titulo: 'AutoSUN: de la innovación a la operación en Cosapi', texto: 'La iniciativa financiada por la Aceleradora de Cosapiens ya está operativa en las cuatro sociedades de Cosapi.', href: OFICIAL + '2749' },
-    { fecha: '23 OCT', titulo: 'Manos maestras que construyen grandes proyectos', texto: 'Doble celebración en el proyecto Bosqo de Cosapi Inmobiliaria.', href: OFICIAL + '2748' },
+    { etiqueta: 'Novedades', fecha: '16 NOV', titulo: 'AutoSUN: de la innovación a la operación en Cosapi', texto: 'La iniciativa financiada por la Aceleradora de Cosapiens ya está operativa en las cuatro sociedades de Cosapi.', href: OFICIAL + '2749' },
+    { etiqueta: 'Novedades', fecha: '23 OCT', titulo: 'Manos maestras que construyen grandes proyectos', texto: 'Doble celebración en el proyecto Bosqo de Cosapi Inmobiliaria.', href: OFICIAL + '2748' },
   ],
   ultimas: { titulo: 'Memoria integrada 2025', texto: 'Descarga la memoria anual y la revista Cuadrilla.', links: [
     { t: 'Memoria 2025 (PDF)', href: 'https://www.cosapi.com.pe/Upload/revista/archivo/memoria_integrada_2025.pdf' },
