@@ -85,12 +85,13 @@ export const unidades = {
 
 export const certificaciones = {
   titulo: 'Certificada internacionalmente',
-  texto: 'Sistemas de gestión de calidad, ambiente, seguridad y antisoborno.',
+  texto: 'Sistemas de gestión de calidad, ambiente, seguridad, antisoborno y compliance.',
   items: [
     { id: 'calidad', c: 'ISO 9001', n: 'Gestión de la calidad' },
     { id: 'ambiente', c: 'ISO 14001', n: 'Gestión ambiental' },
     { id: 'seguridad', c: 'ISO 45001', n: 'Seguridad y salud en el trabajo' },
     { id: 'antisoborno', c: 'ISO 37001', n: 'Sistema antisoborno' },
+    { id: 'compliance', c: 'ISO 37301', n: 'Gestión de compliance' },
   ],
 };
 

@@ -4,6 +4,7 @@ const dib: Record<string, string> = {
   calidad: '<circle cx="60" cy="48" r="30"/><circle cx="60" cy="48" r="22"/><path d="M48 48l8 9 17-18M44 74l-8 30 24-12 24 12-8-30"/>',
   ambiente: '<circle cx="60" cy="60" r="42"/><path d="M60 92V52M60 74c-18 0-24-14-24-24 18 0 24 10 24 24ZM60 64c14 0 20-10 20-20-14 0-20 8-20 20Z"/><path d="M30 96c18-8 42-8 60 0"/>',
   seguridad: '<path d="M22 74a38 38 0 0 1 76 0M12 74h96v14H12zM60 36v38M44 42v32M76 42v32"/><path d="M46 100h28"/>',
+  compliance: '<path d="M60 16 24 30v28c0 24 15 40 36 48 21-8 36-24 36-48V30Z"/><path d="M60 28 34 38v20c0 17 10 30 26 37 16-7 26-20 26-37V38Z"/><path d="M47 60l9 10 18-20"/>',
   antisoborno: '<path d="M60 18v82M34 100h52M32 32h56"/><path d="M32 32 16 68h32zM88 32 72 68h32z"/><path d="M16 68a16 10 0 0 0 32 0M72 68a16 10 0 0 0 32 0"/><circle cx="60" cy="22" r="4"/>',
 };
 ---
@@ -24,13 +25,13 @@ const dib: Record<string, string> = {
   .cert{position:relative;background:var(--color-negro);padding:clamp(88px,15.3vw,220px) 0 clamp(72px,10vw,150px);text-align:center;overflow:hidden}
   h2{font-size:var(--h2-m);line-height:var(--lh-t);padding:0 var(--pad);display:block;margin-inline:auto}
   p{margin:clamp(14px,2vw,29px) auto 0;color:#b4b4b4;padding:0 var(--pad);font-size:var(--t-lg);line-height:1.2;letter-spacing:.02em}
-  .rej{list-style:none;margin:clamp(32px,4vw,58px) var(--pad) 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+  .rej{list-style:none;margin:clamp(32px,4vw,58px) var(--pad) 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
   li{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:clamp(260px,24vw,340px);padding:22px;text-align:left;border:1px solid rgba(255,255,255,.1);border-radius:var(--radio);transition:background .4s var(--ease-entrada),border-color .4s}
   li:hover{background:#262628;border-color:rgba(0,164,228,.5)}
   svg{width:62%;max-width:190px;aspect-ratio:1;margin:auto auto 22px;color:var(--color-acento);transition:transform .8s var(--ease-entrada)}
   li:hover svg{transform:translateY(-6px) scale(1.04)}
   .mono{color:#fff}
   b{font-size:var(--t-md);font-weight:500;color:#b4b4b4;line-height:1.3}
-  @media (max-width:1100px){.rej{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:1100px){.rej{grid-template-columns:repeat(2,minmax(0,1fr))}li:last-child{grid-column:1/-1}}
   @media (max-width:520px){.rej{grid-template-columns:1fr}li{min-height:0;flex-direction:row;align-items:center;flex-wrap:wrap;gap:6px 16px}svg{width:84px;margin:0}}
 </style>
