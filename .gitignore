@@ -1,0 +1,4 @@
+data/caps/
+data/caps2/
+data/*.log
+.orca/
