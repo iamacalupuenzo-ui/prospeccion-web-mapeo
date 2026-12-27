@@ -1,0 +1,16 @@
+---
+import { Image } from 'astro:assets';
+import { sitio, trayectoria } from '../data/sitio';
+import Boton from './Boton.astro';
+---
+<section class="portada" id="inicio" aria-labelledby="titulo">
+  <Image class="foto-portada" src={sitio.portada} alt={sitio.portadaAlt} widths={[960,1440,1920,2560]} sizes="(max-width: 809px) 1200px, (max-width:1199px) 1440px, 100vw" width={1920} height={1280} quality={82} loading="eager" fetchpriority="high" />
+  <span class="indice" aria-hidden="true">01</span>
+  <div class="portada-contenido">
+    <p class="rotulo" data-hero-entrada>{sitio.entrada}</p>
+    <h1 id="titulo" aria-label={sitio.titulo}>{sitio.titulo.split(' ').map((p,i) => <span aria-hidden="true" data-palabra style={`--i:${i}`}>{p}{' '}</span>)}</h1>
+    <p class="bajada" data-hero-entrada>{sitio.descripcion}</p>
+    <div class="acciones" data-hero-entrada><Boton href="#obras" texto={sitio.verObras}/><Boton href="#contacto" texto={sitio.contacto} secundario/></div>
+    <div class="portada-datos rotulo" data-hero-entrada>{sitio.portadaDatos.map(d=><span>{d}</span>)}<a href="#nosotros" aria-label={trayectoria.etiqueta}>↓</a></div>
+  </div>
+</section>

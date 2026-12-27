@@ -1,0 +1,5 @@
+---
+interface Props { href:string; secundario?:boolean; texto:string; }
+const { href, secundario = false, texto } = Astro.props;
+---
+<a class:list={['boton', { secundario }]} href={href}>{texto}<span aria-hidden="true">↗</span></a>

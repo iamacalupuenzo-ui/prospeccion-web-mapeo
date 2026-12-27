@@ -1,0 +1,17 @@
+---
+import { trayectoria as d } from '../data/sitio';
+import Encabezado from './Encabezado.astro';
+---
+<section class="bloque trayectoria" id="nosotros" aria-label={d.etiqueta}>
+  <span class="indice" aria-hidden="true">02</span>
+  <Encabezado etiqueta={d.etiqueta} titulo={d.titulo}/>
+  <div class="cifras">{d.cifras.map(([valor,texto])=><div data-revelar="cifra"><p class="valor">{valor}</p><p class="rotulo muted">{texto}</p></div>)}</div>
+  <p class="descripcion-trayectoria muted" data-revelar>{d.texto}</p>
+  <a href={d.url} class="enlace">{d.enlace} <span aria-hidden="true">↗</span></a>
+  <div class="cinta" aria-label={d.cinta.join(', ')}><div>{d.cinta.map(c=><span>{c}</span>)}</div></div>
+</section>
+<style>
+  .trayectoria{min-height:925px}.cifras{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:56px}.cifras>div{padding:0 32px;border-left:1px solid var(--linea)}.cifras>div:first-child{padding-left:0;border-left:0}.valor{font-size:58px;line-height:1.1;letter-spacing:-.04em;margin-bottom:14px}.descripcion-trayectoria{font-size:18px;max-width:750px}.enlace{margin-top:16px}.cinta{border-top:1px solid var(--linea);margin-top:48px;padding-top:36px;overflow:hidden}.cinta>div{display:flex;gap:0;width:max-content}.cinta span{font-size:28px;letter-spacing:-.03em;padding-inline:32px;border-right:1px solid var(--linea);line-height:1}.cinta span:first-child{padding-left:0}
+  @media(max-width:1199px){.valor{font-size:44px}.cifras>div{padding-inline:20px}}
+  @media(max-width:809px){.trayectoria{min-height:0}.cifras{grid-template-columns:1fr;margin-bottom:32px}.cifras>div,.cifras>div:first-child{padding:24px 0;border-left:0;border-top:1px solid var(--linea)}.valor{font-size:46px;margin-bottom:10px}.descripcion-trayectoria{font-size:17px}.cinta{margin-top:32px;padding-top:28px}.cinta span{font-size:22px;padding-inline:24px}}
+</style>

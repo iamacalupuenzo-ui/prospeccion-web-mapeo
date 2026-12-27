@@ -1,0 +1,5 @@
+---
+interface Props { etiqueta:string; titulo:string; descripcion?:string; }
+const {etiqueta,titulo,descripcion} = Astro.props;
+---
+<div class="encabezado" data-revelar><p class="rotulo">{etiqueta}</p><h2>{titulo}</h2>{descripcion && <p>{descripcion}</p>}</div>

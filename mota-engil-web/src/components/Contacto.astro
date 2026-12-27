@@ -1,0 +1,20 @@
+---
+import { contacto as d, sitio } from '../data/sitio';
+import Encabezado from './Encabezado.astro';
+---
+<section class="bloque contacto" id="contacto" aria-label={d.etiqueta}>
+  <span class="indice" aria-hidden="true">10</span><Encabezado etiqueta={d.etiqueta} titulo={d.titulo} descripcion={d.descripcion}/>
+  <div class="canales"><div><p class="rotulo muted">{d.direccion}</p><p>{sitio.direccion}</p></div><div><p class="rotulo muted">{d.telefono}</p><a href="tel:+5114143665">{sitio.telefono}</a><p class="muted">{sitio.anexos}</p></div><a href={d.url} class="enlace">{d.canal}<span aria-hidden="true">↗</span></a></div>
+  <p class="aviso-demo" id="aviso-demo">{d.demo}</p>
+  <form onsubmit="return false" autocomplete="off" aria-describedby="aviso-demo" data-demo>
+    <div class="campos">{d.campos.map(([id,label,tipo])=><label><span class="rotulo muted">{label}</span><input type={tipo} id={id} autocomplete="off" /></label>)}</div>
+    <label class="campo-mensaje"><span class="rotulo muted">{d.mensaje}</span><textarea id="mensaje" rows="5" /></label>
+    <button class="boton" type="button" data-probar>{d.boton}<span aria-hidden="true">↗</span></button>
+    <p class="respuesta-demo" role="status" data-respuesta hidden>{d.resultado}</p>
+  </form>
+</section>
+<style>
+  .contacto{min-height:1250px}.canales{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:64px;border-block:1px solid var(--linea);padding-block:28px;margin-bottom:48px}.canales>div>.rotulo{margin-bottom:12px}.canales>div>p:not(.rotulo){font-size:16px;max-width:340px}.canales>div>a{font-size:24px;letter-spacing:-.03em}.canales>a{align-self:center;justify-self:end}.aviso-demo{background:#003d930a;border-left:3px solid var(--azul);padding:20px 24px;margin-bottom:36px;font-size:16px;max-width:900px}.campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 40px}label{display:flex;flex-direction:column;gap:12px}input,textarea{border:1px solid var(--linea);background:var(--claro);color:var(--carbon);width:100%;min-height:56px;padding:16px;font-size:17px;border-radius:0}textarea{resize:vertical;min-height:160px}.campo-mensaje{margin-block:32px}form>.boton{border:0}.respuesta-demo{margin-top:24px;padding:16px 20px;border-left:3px solid var(--azul);color:var(--azul-oscuro)}
+  @media(max-width:1199px){.canales{grid-template-columns:1fr 1fr;gap:28px}.canales>a{justify-self:start}}
+  @media(max-width:809px){.contacto{min-height:0}.canales{grid-template-columns:1fr;gap:24px;padding-block:24px;margin-bottom:32px}.canales .enlace{font-size:11px}.canales>div>.rotulo{font-size:10px}.aviso-demo{font-size:15px;padding:16px 18px}.campos{grid-template-columns:1fr;gap:24px}input,textarea{font-size:16px}label>.rotulo{font-size:11px}.campo-mensaje{margin-block:24px}}
+</style>

@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+import { ingenieria as d } from '../data/sitio';
+import Encabezado from './Encabezado.astro';
+---
+<section class="bloque claro valor" id="valor" aria-label={d.etiqueta}>
+  <span class="indice" aria-hidden="true">07</span><Encabezado etiqueta={d.etiqueta} titulo={d.titulo} descripcion={d.descripcion}/>
+  <div class="capacidades">{d.items.map((c,i)=><article data-revelar="tarjeta">
+    <a href={c.url} class="imagen-capacidad" aria-label={c.accion}><Image src={c.imagen} width={640} height={750} widths={[400,640,960]} sizes="(max-width:809px) calc(100vw - 48px), 30vw" alt="" loading="lazy" /></a>
+    <p class="rotulo muted numero">0{i+1}</p><h3>{c.nombre}</h3><p class="muted texto-capacidad">{c.texto}</p><a href={c.url} class="enlace">{c.accion}<span aria-hidden="true">↗</span></a>
+  </article>)}</div>
+</section>
+<style>
+  .valor{min-height:1103px}.capacidades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}.imagen-capacidad{display:block;height:360px;overflow:hidden}.imagen-capacidad :global(img){width:100%;height:100%;object-fit:cover;transition:transform .4s cubic-bezier(.65,0,.35,1)}.imagen-capacidad:hover :global(img){transform:scale(1.04)}.numero{margin-block:24px 12px}.texto-capacidad{font-size:17px;margin-top:18px}.capacidades .enlace{margin-top:20px}
+  @media(max-width:1199px){.capacidades{gap:24px}.imagen-capacidad{height:280px}.capacidades h3{font-size:24px}.texto-capacidad{font-size:16px}.capacidades .enlace{font-size:11px}}
+  @media(max-width:809px){.valor{min-height:0}.capacidades{grid-template-columns:1fr;gap:40px}.imagen-capacidad{height:300px}.capacidades h3{font-size:24px}.capacidades .enlace{margin-top:12px}.numero{margin-top:20px}}
+</style>

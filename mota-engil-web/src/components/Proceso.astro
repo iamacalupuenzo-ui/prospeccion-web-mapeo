@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import { proceso as d } from '../data/sitio';
+import Encabezado from './Encabezado.astro';
+---
+<section class="bloque oscuro proceso" id="ingenieria" aria-label={d.etiqueta}>
+  <span class="indice" aria-hidden="true">05</span>
+  <div class="columna-proceso">
+    <Encabezado etiqueta={d.etiqueta} titulo={d.titulo} descripcion={d.descripcion}/>
+    <nav aria-label={d.etiqueta} class="pasos">{d.items.map((p,i)=><a href={`#fase-${i+1}`} data-paso={i+1}><span class="rotulo">0{i+1}</span>{p.nombre}</a>)}</nav>
+  </div>
+  <div class="paneles">{d.items.map((p,i)=><article class="panel-metodo" id={`fase-${i+1}`} data-panel={i+1}>
+    <div class="foto-metodo"><Image data-foto-metodo src={p.imagen} width={1200} height={705} widths={[640,960,1200,1600]} sizes="(max-width:809px) calc(100vw - 48px), 58vw" alt={p.detalle} loading="lazy" /></div>
+    <p class="rotulo numero-fase">0{i+1} · {p.nombre}</p><h3>{p.texto}</h3><p class="rotulo detalle">{p.detalle}</p>
+  </article>)}</div>
+</section>
+<style>
+  .proceso{display:grid;grid-template-columns:380px minmax(0,1fr);gap:80px;background:linear-gradient(145deg,#20292e,var(--carbon) 65%) var(--carbon);align-items:start}.columna-proceso{position:sticky;top:140px}.columna-proceso :global(h2){font-size:58px}.columna-proceso :global(.encabezado>p:not(.rotulo)){font-size:16px}.columna-proceso :global(.encabezado){margin-bottom:44px}.pasos{display:flex;flex-direction:column;gap:16px}.pasos a{display:flex;align-items:center;gap:18px;font-size:28px;letter-spacing:-.035em;color:#a9adb0;min-height:44px}.pasos a[aria-current=step]{color:var(--claro)}.pasos a[aria-current=step] span{color:var(--amarillo)}.pasos a:hover{color:var(--amarillo)}.panel-metodo{padding-bottom:144px;scroll-margin-top:120px;min-height:740px}.panel-metodo:last-child{padding-bottom:0;min-height:0}.foto-metodo{width:100%;height:482px;overflow:hidden}.foto-metodo :global(img){width:100%;height:100%;object-fit:cover;transform-origin:center}.numero-fase{margin-top:28px;color:var(--amarillo)}.panel-metodo h3{font-size:22px;line-height:1.4;margin-top:16px;font-weight:450;letter-spacing:-.02em}.detalle{border-top:1px solid var(--linea-oscura);padding-top:16px;margin-top:20px;color:#a9adb0}
+  @media(max-width:1199px){.proceso{grid-template-columns:260px minmax(0,1fr);gap:32px}.columna-proceso :global(h2){font-size:40px}.pasos a{font-size:24px}.foto-metodo{height:360px}.panel-metodo{min-height:650px}}
+  @media(max-width:809px){.proceso{display:block}.columna-proceso{position:static;margin-bottom:44px}.columna-proceso :global(h2){font-size:32px}.pasos{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.pasos a{font-size:18px;gap:10px}.panel-metodo{min-height:0;padding-bottom:64px;scroll-margin-top:100px}.foto-metodo{height:260px}.numero-fase{margin-top:20px}.panel-metodo h3{font-size:20px}.detalle{font-size:10px}}
+</style>

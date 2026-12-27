@@ -25,3 +25,10 @@ Repo `iamacalupuenzo-ui/prospeccion-web-mapeo`, **rama `Prospeccion-Mapeo`** (ah
 - Siguiente por ranking: Mota-Engil Perú (https://www.mota-engil.pe). Falta que Enzo lo confirme.
 - Sería la primera prueba real del skill 2.0.0, empezando por el modo PLANEAR.
 - El skill pide elegir referencia de diseño antes de construir.
+
+## Mota-Engil Perú (2026-12-27, laptop, rama `Mota-Engil`)
+
+- Propuesta en `mota-engil-web/` (solo inicio, referencia Northfield, arquitectura aprobada por Enzo). Estado y cómo verla: `mota-engil-web/estado.md`.
+- Falta publicar en Pages `mota-engil/`: Pages sale de `Prospeccion-Mapeo`, se coordina antes con Visión. Comando: `publicar-pages.sh mota-engil-web mota-engil <base-url> "<mensaje>"` (hace commit y push en la rama actual).
+- `mota-engil-web/referencia/` está ignorada por Git: capturas y medidas solo están en el espacio de la laptop.
+- Fallas del skill: `mota-engil-web/guia/fallas-skill.md`.

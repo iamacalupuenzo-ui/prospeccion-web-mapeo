@@ -1,0 +1,20 @@
+﻿---
+import { Image } from 'astro:assets';
+import { areas as d } from '../data/sitio';
+import Encabezado from './Encabezado.astro';
+---
+<section class="bloque oscuro areas" id="areas" aria-label={d.etiqueta}>
+  <span class="indice" aria-hidden="true">03</span>
+  <Encabezado etiqueta={d.etiqueta} titulo={d.titulo}/>
+  <div class="sectores">{d.items.map((a,i)=><a href={a.url} class="sector" data-revelar="tarjeta">
+    <Image src={a.imagen} width={1440} height={600} widths={[640,960,1440]} sizes="100vw" alt="" loading="lazy" aria-hidden="true"/>
+    <h3><span class="rotulo numero">0{i+1}</span>{a.nombre}</h3><p>{a.texto}</p><span class="flecha" aria-hidden="true">↗</span>
+  </a>)}</div>
+</section>
+<style>
+  .areas{min-height:961px}.sector{display:grid;grid-template-columns:1fr 1fr 48px;align-items:center;gap:32px;border-top:1px solid var(--linea-oscura);min-height:130px;position:relative;isolation:isolate;padding:24px 16px 24px 0;overflow:hidden}.sector:last-child{border-bottom:1px solid var(--linea-oscura)}.sector :global(img){position:absolute;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;transition:opacity .4s cubic-bezier(.65,0,.35,1)}.sector:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#16181a99,#16181acc);z-index:-1;pointer-events:none}.sector:hover :global(img),.sector:focus-visible :global(img){opacity:.55}.sector p{color:#b3b7bb;font-size:17px;max-width:430px}.sector h3{display:flex;gap:20px;align-items:baseline;max-width:430px}.numero{color:#a9adb0;font-size:11px;letter-spacing:0;flex:none}.flecha{justify-self:end;font-size:28px;color:var(--amarillo)}
+  @media(max-width:1199px){.sector{gap:20px}.sector h3{font-size:24px}}
+  @media(max-width:809px){.areas{min-height:0}.sector{grid-template-columns:1fr 28px;padding-block:28px;gap:12px;min-height:170px}.sector h3{font-size:24px;gap:12px}.sector p{grid-row:2;max-width:300px;font-size:16px;padding-left:26px}.flecha{grid-row:1;grid-column:2}.sector :global(img){opacity:.18}.sector:after{background:#16181a9c}}
+  @media(hover:none){.sector :global(img){opacity:.18}}
+</style>
+

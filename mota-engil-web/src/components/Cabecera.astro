@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import { sitio, navegacion } from '../data/sitio';
+import Boton from './Boton.astro';
+---
+<a class="saltar" href="#contenido">{sitio.saltar}</a>
+<header class="cabecera">
+  <a href="#inicio" class="logo" aria-label={sitio.nombre}><Image src={sitio.logo} width={64} height={64} alt={sitio.nombre} loading="eager" /></a>
+  <button class="menu-boton" type="button" aria-expanded="false" aria-controls="navegacion" aria-label={sitio.menu} data-abrir={sitio.menu} data-cerrar={sitio.cerrarMenu}><span></span><span></span></button>
+  <nav id="navegacion" aria-label={sitio.nombre}>
+    {navegacion.map(([texto,href]) => <a href={href}>{texto}</a>)}
+  </nav>
+  <div class="contacto-nav"><Boton href="#contacto" texto={sitio.contacto}/></div>
+</header>

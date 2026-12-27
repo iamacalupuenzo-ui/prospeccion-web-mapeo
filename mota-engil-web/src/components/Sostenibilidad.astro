@@ -1,0 +1,15 @@
+---
+import { sostenibilidad as d } from '../data/sitio';
+import Encabezado from './Encabezado.astro';
+---
+<section class="bloque oscuro sostenibilidad" id="sostenibilidad" aria-label={d.etiqueta}>
+  <span class="indice" aria-hidden="true">08</span><Encabezado etiqueta={d.etiqueta} titulo={d.titulo} descripcion={d.descripcion}/>
+  <div class="compromisos">{d.items.map((c,i)=><a href={c.url} class="compromiso" data-revelar="tarjeta"><p class="rotulo">0{i+1} <span aria-hidden="true">↗</span></p><h3>{c.nombre}</h3><p>{c.texto}</p></a>)}</div>
+  <div class="fundacion" data-revelar><div><p class="rotulo">{d.fundacion}</p><p>{d.textoFundacion}</p></div><a class="enlace" href={d.urlFundacion}>{d.fundacion}<span aria-hidden="true">↗</span></a></div>
+  <a class="enlace" href={d.urlReporte}>{d.reporte}<span aria-hidden="true">↗</span></a>
+</section>
+<style>
+  .sostenibilidad{min-height:1050px;background:radial-gradient(ellipse at top right,#26333e,transparent 70%),var(--carbon)}.compromisos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}.compromiso{padding:32px;background:#ffffff08;min-height:300px;border-top:1px solid #ffffff26;transition:background .4s var(--curva)}.compromiso:hover{background:#ffffff12}.compromiso>.rotulo{color:var(--amarillo);display:flex;justify-content:space-between;margin-bottom:48px}.compromiso>.rotulo span{font-size:24px}.compromiso h3{margin-bottom:20px;font-size:28px}.compromiso>p:last-child{color:#b3b7bb;font-size:18px}.fundacion{display:flex;align-items:center;justify-content:space-between;gap:40px;border-top:1px solid var(--linea-oscura);margin-top:56px;padding-block:32px}.fundacion>div>.rotulo{color:#b3b7bb;margin-bottom:12px}.fundacion>div>p:last-child{font-size:20px}.fundacion .enlace{max-width:320px}.sostenibilidad>.enlace{color:var(--amarillo)}
+  @media(max-width:1199px){.compromisos{gap:24px}.compromiso{padding:24px}.compromiso h3{font-size:24px}.compromiso>p:last-child{font-size:16px}.fundacion{align-items:flex-start}}
+  @media(max-width:809px){.sostenibilidad{min-height:0}.compromisos{grid-template-columns:1fr;gap:24px}.compromiso{min-height:240px;padding:28px}.compromiso>.rotulo{margin-bottom:32px}.compromiso>p:last-child{font-size:17px}.fundacion{display:block;margin-top:40px}.fundacion .enlace{margin-top:16px;font-size:11px}.fundacion>div>p:last-child{font-size:18px}.sostenibilidad>.enlace{font-size:11px}}
+</style>
