@@ -1,10 +1,10 @@
 # Estado · Mota-Engil Perú (propuesta, solo inicio)
 
-**Qué se hizo (2026-12-27).** Inicio construido en Astro 7 + Tailwind 4 con referencia Northfield, fotos y textos públicos de Mota-Engil Perú. `npm run build` y `npx astro check` en verde; control oficial del skill en 0 fallos a 320, 365, 390, 820 y 1440 px. Sin publicar.
+**Qué se hizo (2026-12-27).** Inicio construido en Astro 7 + Tailwind 4 con referencia Northfield, fotos y textos públicos de Mota-Engil Perú. `npm run build` y `npx astro check` en verde; control oficial del skill en 0 fallos a 320, 365, 390, 820 y 1440 px. Publicado: https://iamacalupuenzo-ui.github.io/prospeccion-web-mapeo/mota-engil/
 
-**Qué sigue.** Publicar en GitHub Pages `mota-engil/` (la rama `Prospeccion-Mapeo` se coordina antes con Visión) y comprobar la URL en vivo.
+**Qué sigue.** Ajustar lo que Enzo marque como «se nota hecho con IA».
 
-**Qué se necesita de Enzo.** Visto bueno del inicio y de la publicación.
+**Qué se necesita de Enzo.** La lista de puntos que no le gustan.
 
 ## Ver en local
 

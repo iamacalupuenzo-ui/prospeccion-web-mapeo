@@ -29,6 +29,6 @@ Repo `iamacalupuenzo-ui/prospeccion-web-mapeo`, **rama `Prospeccion-Mapeo`** (ah
 ## Mota-Engil Perú (2026-12-27, laptop, rama `Mota-Engil`)
 
 - Propuesta en `mota-engil-web/` (solo inicio, referencia Northfield, arquitectura aprobada por Enzo). Estado y cómo verla: `mota-engil-web/estado.md`.
-- Falta publicar en Pages `mota-engil/`: Pages sale de `Prospeccion-Mapeo`, se coordina antes con Visión. Comando: `publicar-pages.sh mota-engil-web mota-engil <base-url> "<mensaje>"` (hace commit y push en la rama actual).
+- Publicado el 2026-12-27 en https://iamacalupuenzo-ui.github.io/prospeccion-web-mapeo/mota-engil/ (commit db98507 en `Prospeccion-Mapeo`, solo agrega `mota-engil/`; Visión debe traerlo antes de seguir).
 - `mota-engil-web/referencia/` está ignorada por Git: capturas y medidas solo están en el espacio de la laptop.
 - Fallas del skill: `mota-engil-web/guia/fallas-skill.md`.
