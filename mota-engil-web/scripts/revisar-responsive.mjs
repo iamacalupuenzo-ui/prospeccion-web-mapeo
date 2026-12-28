@@ -37,7 +37,7 @@ for(const width of [320,365,390,820,1440]){
     assert(estado.documento<=width,`Desborde de ${estado.documento-width}px`);
     assert.equal(estado.h1,1);assert.equal(estado.anclas.length,0);assert.equal(estado.enlacesVacios.length,0);
     assert.equal(estado.imagenesRotas.length,0);assert.equal(estado.animaciones,0);
-    assert.equal(estado.logo.ancho,estado.logo.alto);assert.equal(estado.robots,'noindex');
+    assert.ok(estado.logo.ancho>estado.logo.alto*2);assert.equal(estado.robots,'noindex');
     assert(estado.campos.every(c=>c.nombre===null),'Hay campos con nombre que podrían enviarse');
     const medidas=[];
     for(let i=0;i<secciones.length;i++){

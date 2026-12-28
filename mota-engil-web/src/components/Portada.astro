@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { sitio, trayectoria } from '../data/sitio';
+import { sitio } from '../data/sitio';
 import Boton from './Boton.astro';
 ---
 <section class="portada" id="inicio" aria-labelledby="titulo">
@@ -9,8 +9,6 @@ import Boton from './Boton.astro';
   <div class="portada-contenido">
     <p class="rotulo" data-hero-entrada>{sitio.entrada}</p>
     <h1 id="titulo" aria-label={sitio.titulo}>{sitio.titulo.split(' ').map((p,i) => <span aria-hidden="true" data-palabra style={`--i:${i}`}>{p}{' '}</span>)}</h1>
-    <p class="bajada" data-hero-entrada>{sitio.descripcion}</p>
     <div class="acciones" data-hero-entrada><Boton href="#obras" texto={sitio.verObras}/><Boton href="#contacto" texto={sitio.contacto} secundario/></div>
-    <div class="portada-datos rotulo" data-hero-entrada>{sitio.portadaDatos.map(d=><span>{d}</span>)}<a href="#nosotros" aria-label={trayectoria.etiqueta}>↓</a></div>
   </div>
 </section>

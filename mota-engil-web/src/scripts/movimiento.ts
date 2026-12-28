@@ -22,26 +22,26 @@ boton?.addEventListener('click',()=>{
 nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',cerrarMenu));
 document.addEventListener('keydown',e=>{if(e.key==='Escape' && boton?.getAttribute('aria-expanded')==='true'){cerrarMenu();boton.focus();}});
 
-// Las entradas solo ocultan un elemento cuando su animación está preparada.
+// Cada entrada corre una sola vez y arranca apenas el bloque asoma: lo que ya se ve no vuelve a ocultarse.
+let primera=true;
 const observador = new IntersectionObserver(entradas=>{
   for(const entrada of entradas){
     if(!entrada.isIntersecting) continue;
     const el=entrada.target as HTMLElement;
-    const umbral=el.dataset.revelar==='cifra'?.3:el.dataset.revelar==='tarjeta'?.05:.25;
-    if(entrada.intersectionRatio<umbral) continue;
     observador.unobserve(el);
-    if(preferencia.matches) continue;
+    // Lo visible al cargar (o ya pasado) se deja como está.
+    if(primera || preferencia.matches || entrada.boundingClientRect.top<innerHeight*.5) continue;
     const movil=innerWidth<810;
     const cifra=el.dataset.revelar==='cifra';
     const tarjeta=el.dataset.revelar==='tarjeta';
     const y=(cifra?14:tarjeta?20:24)*(movil?.5:1);
-    const escala=cifra?.96:tarjeta?.97:1;
     animaciones.push(el.animate([
-      {opacity:0,transform:`translateY(${y}px) scale(${escala})`},
+      {opacity:0,transform:`translateY(${y}px)`},
       {opacity:1,transform:'none'},
-    ],{duration:cifra?480:tarjeta?560:640,delay:cifra?60:0,easing:curva,fill:'backwards'}));
+    ],{duration:cifra?480:560,easing:curva,fill:'backwards'}));
   }
-},{threshold:[.05,.25,.3]});
+  primera=false;
+});
 document.querySelectorAll('[data-revelar]').forEach(el=>observador.observe(el));
 
 // Revelado lineal vinculado al desplazamiento; sin fijar ni secuestrar el scroll.
@@ -54,8 +54,11 @@ function actualizarProceso(){
   for(const foto of fotos){
     const rect=foto.parentElement!.getBoundingClientRect();
     const progreso=Math.max(0,Math.min(1,(innerHeight-rect.top)/(innerHeight*.8)));
-    foto.style.opacity=String(progreso);
-    foto.style.transform=`scale(${1.06-.06*progreso})`;
+    // La foto no se vuelve a ocultar al subir.
+    const visto=Math.max(progreso,Number(foto.dataset.visto||0));
+    foto.dataset.visto=String(visto);
+    foto.style.opacity=String(visto);
+    foto.style.transform=`scale(${1.06-.06*visto})`;
   }
   const activo=paneles.reduce<HTMLElement | undefined>((prev,p)=>p.getBoundingClientRect().top<innerHeight*.6?p:prev,undefined);
   document.querySelectorAll<HTMLElement>('[data-paso]').forEach(a=>{

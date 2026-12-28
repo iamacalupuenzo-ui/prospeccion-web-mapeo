@@ -1,4 +1,4 @@
-﻿---
+---
 import { certificaciones as d } from '../data/sitio';
 import Encabezado from './Encabezado.astro';
 ---
@@ -9,7 +9,7 @@ import Encabezado from './Encabezado.astro';
   <a href={d.url} class="enlace">{d.enlace}<span aria-hidden="true">↗</span></a>
 </section>
 <style>
-  .certificaciones{min-height:901px}.acreditaciones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--linea);padding-block:40px 52px}.acreditaciones article{padding-inline:24px;border-left:1px solid var(--linea);position:relative}.acreditaciones article:first-child{padding-left:0;border-left:0}.acreditaciones h3{font-size:40px;font-weight:450;letter-spacing:-.04em;margin-top:32px;min-height:92px}.acreditaciones .rotulo{font-size:11px;max-width:210px}.normas{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;border-top:1px solid var(--linea);padding-block:28px}.certificaciones>.enlace{margin-top:28px}
+  .certificaciones{min-height:901px}.acreditaciones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--linea);padding-block:40px 52px}.acreditaciones article{padding-inline:24px;border-left:1px solid var(--linea);position:relative}.acreditaciones article:first-child{padding-left:0;border-left:0}.acreditaciones h3{font-size:30px;font-weight:450;letter-spacing:-.04em;margin-top:32px;min-height:92px}.acreditaciones .rotulo{font-size:11px;max-width:210px}.normas{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;border-top:1px solid var(--linea);padding-block:28px}.certificaciones>.enlace{margin-top:28px}
   @media(max-width:1199px){.acreditaciones{grid-template-columns:repeat(2,1fr);gap:32px 0}.acreditaciones article:nth-child(3){padding-left:0;border:0}.acreditaciones h3{min-height:0;margin-top:20px;margin-bottom:20px}}
   @media(max-width:809px){.certificaciones{min-height:0}.acreditaciones{grid-template-columns:1fr;padding:0;gap:0}.acreditaciones article,.acreditaciones article:first-child,.acreditaciones article:nth-child(3){padding:24px 0;border:0;border-bottom:1px solid var(--linea)}.acreditaciones h3{font-size:36px;margin-top:16px;margin-bottom:12px}.normas{grid-template-columns:1fr;border:0;gap:16px;padding-top:32px}.normas p{font-size:10px}}
 </style>

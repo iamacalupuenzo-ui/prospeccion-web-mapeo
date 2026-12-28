@@ -23,3 +23,8 @@ Antigüedad (1986), cifras de trabajadores, etapas de las obras, certificaciones
 ## No verificado
 
 Safari, Firefox, dispositivos físicos, lector de pantalla y Lighthouse. `npm audit` marca 5 avisos transitivos (2 altos) en herramientas de compilación de Astro.
+
+## Ronda 2 (2026-12-27)
+
+- Logo para fondo oscuro trazado desde el JPG oficial (`scripts/trazar-logo.cjs`, usa sharp y potrace): negro y gris pasan a blanco y el texto va al costado del símbolo. Es una versión derivada, no un archivo oficial.
+- Una sola familia (Mona Sans); título de portada de 5 palabras; textos más pequeños; entradas una sola vez. Publicado.

@@ -1,4 +1,4 @@
-﻿---
+---
 import { Image } from 'astro:assets';
 import { trabajo as d } from '../data/sitio';
 import Encabezado from './Encabezado.astro';
@@ -12,8 +12,8 @@ import Boton from './Boton.astro';
   <div class="foto-empleo" data-revelar="tarjeta"><Image src={d.imagen} width={1583} height={745} widths={[1583]} sizes="1583px" alt={d.alt} loading="lazy"/></div>
 </section>
 <style>
-  .empleo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:80px;min-height:988px}.empleo :global(.encabezado){margin-bottom:40px}.empleo :global(h2){font-size:58px}.empleo ul{list-style:none;padding:0;margin:0 0 40px}.empleo li{display:flex;align-items:center;gap:20px;border-top:1px solid var(--linea);min-height:92px;padding-block:20px}.empleo li:last-child{border-bottom:1px solid var(--linea)}.empleo li h3{font-size:24px;flex:1}.empleo li>span:last-child{color:var(--azul);font-size:20px}.foto-empleo{height:667px;min-height:667px;overflow:hidden}.foto-empleo :global(img){width:100%;height:100%;object-fit:cover;object-position:14% center}
-  @media(max-width:1199px){.empleo{gap:40px}.empleo :global(h2){font-size:44px}.empleo li h3{font-size:22px}.foto-empleo{min-height:620px}}
+  .empleo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:80px;min-height:988px}.empleo :global(.encabezado){margin-bottom:40px}.empleo :global(h2){font-size:40px}.empleo ul{list-style:none;padding:0;margin:0 0 40px}.empleo li{display:flex;align-items:center;gap:20px;border-top:1px solid var(--linea);min-height:92px;padding-block:20px}.empleo li:last-child{border-bottom:1px solid var(--linea)}.empleo li h3{font-size:24px;flex:1}.empleo li>span:last-child{color:var(--azul);font-size:20px}.foto-empleo{height:667px;min-height:667px;overflow:hidden}.foto-empleo :global(img){width:100%;height:100%;object-fit:cover;object-position:14% center}
+  @media(max-width:1199px){.empleo{gap:40px}.empleo :global(h2){font-size:30px}.empleo li h3{font-size:22px}.foto-empleo{min-height:620px}}
   @media(max-width:809px){.empleo{grid-template-columns:1fr;gap:40px;min-height:0}.empleo :global(h2){font-size:32px}.empleo li{gap:12px}.empleo li h3{font-size:22px}.foto-empleo{height:430px;min-height:0;order:2}}
 </style>
 

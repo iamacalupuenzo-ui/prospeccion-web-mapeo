@@ -6,19 +6,17 @@ import chancay from '../assets/Chancay.jpg';
 import carretera from '../assets/20200227_173827-2_1.jpg';
 import empleo from '../assets/Pad-de-LixiviaciAn-6---Lagunas-Norte.jpg';
 import conservacion from '../assets/4.png';
-import logo from '../assets/logo.jpg';
+import logo from '../assets/logo-oscuro.svg';
 
 export const oficial = 'https://www.mota-engil.pe/';
 export const ruta = (p: string) => oficial + p + '.html';
 export const sitio = {
   nombre: 'Mota-Engil Perú', logo,
   tituloDocumento: 'Mota-Engil Perú · Ingeniería y construcción',
-  titulo: 'Más de 40 años ejecutando los proyectos que construyen el futuro de nuestro país',
+  titulo: 'Construimos el futuro del Perú',
   portada: presa,
   portadaAlt: 'Presa de relaves Toromocho en Junín, obra de Mota-Engil Perú',
-  portadaDatos: ['1986 · Perú','≈ 3 000 trabajadores'],
-  entrada: 'Ingeniería y construcción · Desde 1986',
-  descripcion: 'Experiencia global. Conocimiento del Perú. Ingeniería para los desafíos del futuro.',
+    entrada: 'Ingeniería y construcción · Desde 1986',
   contacto: 'Contáctanos', verObras: 'Ver obras',
   direccion: 'Av. Javier Prado Este 444, Torre Prado, pisos 22 y 23. San Isidro, Lima, Perú.',
   telefono: '+51 1 414 3665', anexos: 'Anexos 1003 y 1114',

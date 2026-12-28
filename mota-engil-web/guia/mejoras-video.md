@@ -2,7 +2,8 @@
 
 - **ANTES (A):** https://www.mota-engil.pe
 - **DESPUÉS (D):** https://iamacalupuenzo-ui.github.io/prospeccion-web-mapeo/mota-engil/
-- **Marca:** azul `#005EC4`, azul oscuro `#003D93`, amarillo `#F7A30A`, carbón `#16181A`. Letra: Mona Sans. Logo: `mota-engil-web/src/assets/logo.jpg` (JPG con fondo blanco; no redibujarlo).
+- **Marca:** azul `#005EC4`, azul oscuro `#003D93`, amarillo `#F7A30A`, carbón `#16181A`. Letra: Mona Sans. Logo para fondo oscuro: `mota-engil-web/src/assets/logo-oscuro.svg`.
+- **v2 (2026-12-27):** portada con título corto, logo horizontal, textos más pequeños y entradas que corren una sola vez.
 - **Estado de la lista:** comprobada contra ambos sitios el 2026-12-27. Enzo aprobó la web; esta lista no la ha revisado.
 
 ## Orden sugerido
